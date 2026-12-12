@@ -103,6 +103,10 @@ const parts = (value: string) => value.split(' → ');
     color: var(--color-muted);
   }
   .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
     font-weight: 500;
     color: var(--color-text);
     text-decoration: underline;
@@ -113,6 +117,12 @@ const parts = (value: string) => value.split(' → ');
   .work-link:hover {
     color: var(--color-accent);
     text-decoration-color: var(--color-accent);
+  }
+  .work-link span {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .work-link:hover span {
+    transform: translateX(6px);
   }
 
   .work-more-title {
@@ -138,6 +148,14 @@ const parts = (value: string) => value.split(' → ');
   }
   .work-row:hover {
     background: var(--color-surface);
+  }
+  .work-row-name {
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+  }
+  .work-row:hover .work-row-name {
+    transform: translateX(8px);
+    color: var(--color-accent);
   }
   .work-row-name {
     font-size: 22px;

@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+
 const glance = [
   { label: 'Based in', value: 'Jakarta, Indonesia' },
   { label: 'Degree', value: 'Computer Science' },
@@ -28,12 +31,14 @@ const education = [
   <div class="max-w-container mx-auto px-7 lg:px-8 about-grid">
     <!-- Left: photo + at a glance -->
     <div class="about-side">
-      <img
-        src="/photo.jpg"
+      <Image
+        src={photo}
         alt="Dzaky Wardana"
         class="about-photo"
-        width="680"
-        height="850"
+        widths={[340, 680]}
+        sizes="(min-width: 900px) 340px, min(340px, 100vw)"
+        format="webp"
+        quality={80}
         loading="lazy"
       />
 

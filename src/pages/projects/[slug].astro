@@ -32,7 +32,7 @@ const parts = (value: string) => value.split(' → ');
 
 <Layout title={`${title} — Dzaky Wardana`} description={summary}>
   <Nav home={false} />
-  <main class="page-fade">
+  <main id="main" class="page-fade">
     <!-- Header -->
     <section class="w-full bg-ground pt-28 pb-12 lg:pt-36 lg:pb-16">
       <div class="max-w-container mx-auto px-7 lg:px-8">
@@ -137,6 +137,9 @@ const parts = (value: string) => value.split(' → ');
 
 <style>
   .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-family: var(--font-mono);
     font-size: 14px;
     color: var(--color-muted);
@@ -166,6 +169,12 @@ const parts = (value: string) => value.split(' → ');
     border-radius: 999px;
     padding: 10px 20px;
     transition: border-color 0.2s ease, color 0.2s ease, background 0.25s ease;
+  }
+  .case-link span {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .case-link:hover span {
+    transform: translate(2px, -2px);
   }
   .case-link:hover {
     border-color: var(--color-accent);
