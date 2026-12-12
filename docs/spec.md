@@ -1,5 +1,7 @@
 # Spec: Portfolio redesign (dark, particle-morph hero)
 
+> **Status: shipped to `main`** (tickets #2 to #10 merged, audit fixes and cursor/scroll/page-wipe follow-ups after). This file is the original spec kept for history; for how the site works today see CLAUDE.md and DESIGN.md.
+
 ## Problem Statement
 
 Dzaky's portfolio presents him as a "Mobile Developer · Flutter Specialist" in a cream, print-editorial layout. He doesn't want to be seen only as a mobile developer, he dislikes the current colors, and the site reads like a nicely formatted CV, so it blends in with every other portfolio a recruiter skims that day. It also carries a Writing section he never filled, with placeholder articles that weaken the "real, shipped work" message.

@@ -1,6 +1,6 @@
 # Design
 
-Status: **approved direction** (2026-12-12). Refreshed from the built site after ticket #8 lands. Preview: `.impeccable/preview/one-accent-preview.html`.
+Status: **approved and shipped** (2026-12-12). Refreshed from the built site. Preview: `.impeccable/preview/one-accent-preview.html`.
 
 ## Direction
 
@@ -33,19 +33,22 @@ Strategy: Restrained. Neutrals + one orange accent used sparingly (role label, m
 
 ## Layout
 
-- Container 1180px, side padding 28px. One spacing rhythm; generous space above headings (≈140px between sections).
-- Hero: 300vh sticky stage, canvas full-bleed, name + role + one line + CTA anchored bottom-left, particle object on the right (centered top on phones).
+- Container 1100px, side padding 28px. One spacing rhythm; generous space above headings (≈140px between sections).
+- Hero: 300vh (240vh on phones) sticky stage, canvas full-bleed, name + role + one line + CTA anchored bottom-left, particle object on the right (centered top on phones).
 - Work: featured project = text column + metrics panel (2-col grid of hairline cells) + screenshot placeholder row (dashed, labeled "screenshot"). More work = hairline list: name · context · stack.
 - Contact: oversized "Let's talk" line with accent-underlined links, plus Download CV.
 - Radii: 14px panels, 18px screenshot frames, pill CTA. Elevation by border only, no shadows.
 
 ## Components
 
-- **Nav:** transparent over hero, solid ground + bottom rule after the hero (class-toggled, CSS-driven).
+- **Nav:** transparent over hero, solid ground + bottom rule after the hero (class-toggled, CSS-driven). Links 44px tall; accent underline draws in from the left on hover/active.
+- **Cursor (mouse only):** accent dot + trailing ring; over clickable items the dot becomes a small ↗ arrow and the ring fades, so nothing covers the text. Touch stays native.
+- **Scroll:** native scrollbar hidden; 3px accent progress line on the right edge.
+- **Skip link + focus:** skip-to-content link; one 2px accent focus ring everywhere.
 - **Primary CTA:** pill, text-colored fill, ground text; hover fills with accent (ease-out .25s).
 - **Links:** underline offset 4px; focus ring 2px accent, offset 3px.
 - **Metric cell:** mono value (accent arrow for before → after) + muted label.
 
 ## Motion
 
-One authored moment: the particle morph. Intro assembly ~1.6s ease-out from scattered to phone; scroll drives phone → browser → initials with cubic in-out; slight idle drift. No per-section fade-ins beyond what Lenis smoothing provides. Reduced motion: static phone frame, no drift, no morph. Phones: ~900 particles vs ~2200 desktop. No WebGL: static hero (text only + static outline graphic).
+One authored moment: the particle morph. Intro assembly ~1.8s ease-out from scattered to phone; scroll drives phone → browser → initials "DW", reversible, with slight idle drift and pointer parallax (full tier). Tiers: full ~11k particles, lite (phones/weak devices) ~4.2k, reduced motion = one still frame with no drift or morph, no WebGL = static SVG phone fallback. Supporting motion, all short and ease-out: link arrows and "More work" names nudge on hover, nav underline draws in, and a graphite page wipe between the homepage and case studies (skipped for reduced motion). No per-section entrance fades beyond what Lenis smoothing provides.
