@@ -11,6 +11,7 @@ const {
   description = 'Software engineer from Jakarta. Started on mobile with Flutter, ships on the web too. Real production apps. Open to full-time roles.',
 } = Astro.props;
 import Cursor from '../components/Cursor.astro';
+import PageWipe from '../components/PageWipe.astro';
 ---
 
 <!doctype html>
@@ -44,6 +45,7 @@ import Cursor from '../components/Cursor.astro';
     <a href="#main" class="skip-link">Skip to content</a>
     <slot />
     <Cursor />
+    <PageWipe />
 
     <script>
       import Lenis from 'lenis';
