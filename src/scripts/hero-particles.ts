@@ -250,7 +250,8 @@ export async function mountParticleHero({ stage, container, tier }: Options) {
       group.scale.setScalar(1);
       group.position.set(visW * 0.2, 0.3, 0);
     } else {
-      group.scale.setScalar(0.62);
+      // Fit the widest shape (the browser window, ~4.5 units) inside the screen width.
+      group.scale.setScalar(Math.min(0.8, (visW * 0.88) / 4.5));
       group.position.set(0, visH * 0.2, 0);
     }
     uniforms.uSize.value = w >= 768 ? 7 : 6;
@@ -280,6 +281,7 @@ export async function mountParticleHero({ stage, container, tier }: Options) {
   }).observe(stage);
 
   let last = performance.now();
+  const startedAt = performance.now();
   let intro = animate ? 0 : 1;
   let progress = animate ? 0 : 0;
 
@@ -289,7 +291,8 @@ export async function mountParticleHero({ stage, container, tier }: Options) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       if (animate) {
-        intro = Math.min(1, intro + dt / 1.8);
+        // Wall-clock based, so a slow first frame never stretches the intro.
+        intro = Math.min(1, (now - startedAt) / 1800);
         // ease-out for the intro assembly
         uniforms.uIntro.value = 1 - Math.pow(1 - intro, 3);
         progress += (scrollProgress() - progress) * Math.min(1, dt * 7);

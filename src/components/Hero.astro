@@ -48,27 +48,72 @@
 </section>
 
 <script>
-  import { mountParticleHero } from '../scripts/hero-particles';
-
   const stage = document.getElementById('hero-stage');
   const container = document.getElementById('hero-visual');
 
-  if (stage && container) {
-    mountParticleHero({ stage, container, tier: 'full' })
-      .then(() => stage.classList.add('hero--3d'))
-      .catch(() => {
-        /* No WebGL or init failed: the static SVG stays as the hero visual. */
-      });
+  type Tier = 'full' | 'lite' | 'still' | 'fallback';
+
+  function hasWebGL() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+
+  function pickTier(): Tier {
+    // ?hero=lite|still|fallback forces a tier, for testing on real devices.
+    const forced = new URLSearchParams(location.search).get('hero');
+    if (forced === 'lite' || forced === 'still' || forced === 'fallback') return forced;
+
+    if (!hasWebGL()) return 'fallback';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still';
+
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const small = matchMedia('(max-width: 767px)').matches;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    const weak = (nav.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4;
+    return small || coarse || weak ? 'lite' : 'full';
+  }
+
+  async function init() {
+    if (!stage || !container) return;
+    const tier = pickTier();
+    stage.dataset.tier = tier;
+    if (tier === 'fallback') return; // static SVG hero, no extra scroll
+
+    try {
+      // Three.js loads only when a tier needs it, after the page is interactive.
+      const { mountParticleHero } = await import('../scripts/hero-particles');
+      await mountParticleHero({ stage, container, tier });
+      stage.classList.add('hero--3d');
+      // Only tiers that morph on scroll get the tall sticky stage.
+      if (tier !== 'still') stage.classList.add('hero--scroll');
+    } catch {
+      stage.dataset.tier = 'fallback'; // WebGL init failed: keep the static SVG hero.
+    }
+  }
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => init(), { timeout: 600 });
+  } else {
+    setTimeout(init, 0);
   }
 </script>
 
 <style>
+  /* One screen by default (no JS, no WebGL, reduced motion). The tall scrolling
+     stage only applies once the morphing canvas is live. */
   .hero-stage {
-    height: 240vh;
+    height: 100vh;
     position: relative;
   }
+  .hero-stage.hero--scroll {
+    height: 240vh;
+  }
   @media (min-width: 768px) {
-    .hero-stage {
+    .hero-stage.hero--scroll {
       height: 300vh;
     }
   }
