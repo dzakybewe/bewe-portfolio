@@ -14,94 +14,121 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, subtitle, period, tags, summary, highlights, links } = entry.data;
+const { title, subtitle, period, tags, summary, highlights, links, metrics, screenshots } = entry.data;
+
+const linkList = [
+  { label: 'Website', href: links?.website },
+  { label: 'App Store', href: links?.appStore },
+  { label: 'Play Store', href: links?.playStore },
+  { label: 'GitHub', href: links?.github },
+  { label: 'GitLab', href: links?.gitlab },
+].filter((l) => l.href);
+
+// Web projects get wide placeholders, mobile projects get phone-shaped ones.
+const isWeb = subtitle.toLowerCase().startsWith('web');
+const placeholderCount = isWeb ? 2 : 3;
+const parts = (value: string) => value.split(' → ');
 ---
 
 <Layout title={`${title} — Dzaky Wardana`} description={summary}>
   <Nav home={false} />
   <main class="page-fade">
     <!-- Header -->
-    <section class="w-full bg-surface pt-28 pb-12 lg:pt-32 lg:pb-16">
+    <section class="w-full bg-ground pt-28 pb-12 lg:pt-36 lg:pb-16">
       <div class="max-w-container mx-auto px-7 lg:px-8">
         <a href="/#work" class="back-link">← Back to work</a>
 
-        <p class="font-mono text-[14px] text-muted mt-6">{subtitle} · {period}</p>
-        <h1 class="font-display text-[26px] md:text-[36px] leading-[1.15] text-text mb-4">
-          {title}
-        </h1>
+        <p class="font-mono text-[14px] text-muted mt-10">{subtitle} · {period}</p>
+        <h1 class="case-title font-display text-text">{title}</h1>
 
-        <div class="flex flex-wrap items-center gap-1.5 mb-5">
+        <p class="font-sans text-[18px] leading-[1.7] text-muted max-w-[56ch] mt-6">
+          {summary}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 mt-6">
           {tags.map((t) => <span class="tag">{t}</span>)}
         </div>
 
-        <hr class="hairline mb-5" />
-
-        <p class="font-sans text-[16px] font-normal leading-[1.8] text-muted max-w-[60ch]">
-          {summary}
-        </p>
+        {
+          linkList.length > 0 && (
+            <div class="flex flex-wrap gap-3 mt-8">
+              {linkList.map((l, i) => (
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={['case-link', { primary: i === 0 }]}
+                >
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
       </div>
     </section>
 
-    <!-- Content -->
-    <section class="w-full bg-ground py-12 lg:py-16">
+    {
+      metrics && metrics.length > 0 && (
+        <section class="w-full bg-ground pb-12 lg:pb-16">
+          <div class="max-w-container mx-auto px-7 lg:px-8">
+            <ul class="metrics case-metrics">
+              {metrics.map((m) => (
+                <li>
+                  <b>
+                    {parts(m.value).map((part, i) => (
+                      <>
+                        {i > 0 && <span class="arrow"> → </span>}
+                        {part}
+                      </>
+                    ))}
+                  </b>
+                  <span>{m.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Screenshots: placeholders until real images are added to the project's `screenshots` list -->
+    <section class="w-full bg-ground pb-12 lg:pb-16">
+      <div class="max-w-container mx-auto px-7 lg:px-8">
+        <div class:list={['shots', isWeb ? 'shots-web' : 'shots-mobile']}>
+          {
+            screenshots && screenshots.length > 0
+              ? screenshots.map((src) => (
+                  <img src={src} alt={`${title} screenshot`} loading="lazy" class="shot" />
+                ))
+              : Array.from({ length: placeholderCount }).map(() => (
+                  <div class="shot shot-placeholder" role="img" aria-label="Screenshot to come">
+                    <span>screenshot to come</span>
+                  </div>
+                ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="w-full bg-surface py-12 lg:py-20">
       <div class="max-w-content mx-auto px-7 lg:px-8">
         <div class="prose-body">
           <Content />
         </div>
 
-        <div class="mt-10">
-          <p class="section-label">Highlights</p>
-          <ul class="flex flex-col gap-2">
-            {
-              highlights.map((h) => (
-                <li class="font-sans text-[16px] font-normal leading-[1.7] text-muted flex gap-2">
-                  <span class="text-accent select-none">—</span>
-                  <span>{h}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        {
-          links &&
-            (links.website ||
-              links.appStore ||
-              links.playStore ||
-              links.github ||
-              links.gitlab) && (
-              <div class="mt-10">
-                <p class="section-label">Links</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-2">
-                  {links.website && (
-                    <a href={links.website} target="_blank" rel="noopener noreferrer" class="case-link">
-                      Website ↗
-                    </a>
-                  )}
-                  {links.appStore && (
-                    <a href={links.appStore} target="_blank" rel="noopener noreferrer" class="case-link">
-                      App Store ↗
-                    </a>
-                  )}
-                  {links.playStore && (
-                    <a href={links.playStore} target="_blank" rel="noopener noreferrer" class="case-link">
-                      Play Store ↗
-                    </a>
-                  )}
-                  {links.github && (
-                    <a href={links.github} target="_blank" rel="noopener noreferrer" class="case-link">
-                      GitHub ↗
-                    </a>
-                  )}
-                  {links.gitlab && (
-                    <a href={links.gitlab} target="_blank" rel="noopener noreferrer" class="case-link">
-                      GitLab ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            )
-        }
+        <h2 class="case-sub font-display">Highlights</h2>
+        <ul class="flex flex-col gap-2">
+          {
+            highlights.map((h) => (
+              <li class="font-sans text-[16px] leading-[1.7] text-muted flex gap-3">
+                <span class="text-accent select-none" aria-hidden="true">—</span>
+                <span>{h}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
   </main>
@@ -110,26 +137,118 @@ const { title, subtitle, period, tags, summary, highlights, links } = entry.data
 
 <style>
   .back-link {
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
     color: var(--color-muted);
     transition: color 0.2s ease;
   }
   .back-link:hover {
     color: var(--color-accent);
   }
+
+  .case-title {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    margin-top: 12px;
+    max-width: 14ch;
+  }
+
   .case-link {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--color-accent);
-    transition: opacity 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text);
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    padding: 10px 20px;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.25s ease;
   }
   .case-link:hover {
-    opacity: 0.7;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .case-link.primary {
+    background: var(--color-text);
+    color: var(--color-ground);
+    border-color: var(--color-text);
+  }
+  .case-link.primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-ground);
+  }
+
+  .case-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (min-width: 900px) {
+    .case-metrics {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  .shots {
+    display: grid;
+    gap: 16px;
+  }
+  .shots-mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shots-mobile .shot:nth-child(3) {
+    display: none;
+  }
+  .shots-web {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .shots-mobile {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .shots-mobile .shot:nth-child(3) {
+      display: block;
+    }
+  }
+  @media (min-width: 768px) {
+    .shots-web {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .shot {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid var(--color-rule);
+    object-fit: cover;
+  }
+  .shots-mobile .shot {
+    aspect-ratio: 9 / 19;
+  }
+  .shots-web .shot {
+    aspect-ratio: 16 / 10;
+  }
+  .shot-placeholder {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border-style: dashed;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-align: center;
+    padding: 8px;
+  }
+
+  .case-sub {
+    margin: 56px 0 20px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
   }
 </style>
 
