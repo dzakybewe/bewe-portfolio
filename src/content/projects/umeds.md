@@ -3,6 +3,16 @@ title: Umeds
 subtitle: Mobile · PT Umma Bright Indonesia
 period: Dec 2025 – Jun 2026
 order: 1
+featured: true
+metrics:
+  - value: '32% → 85%'
+    label: Crash-free rate, Android
+  - value: '57% → 89%'
+    label: Crash-free rate, iOS
+  - value: '500+'
+    label: Weekly active users
+  - value: '20%'
+    label: Of users on iPad, now supported
 tags:
   - Flutter
   - OneSignal

@@ -1,0 +1,200 @@
+---
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured);
+const more = all.filter((p) => !p.data.featured);
+
+// "32% → 85%" renders the arrow in the accent color; other values pass through.
+const parts = (value: string) => value.split(' → ');
+---
+
+<section id="work" class="w-full bg-ground py-16 lg:py-24">
+  <div class="max-w-container mx-auto px-7 lg:px-8">
+    <h2 class="work-headline font-display text-text">Work</h2>
+
+    {
+      featured.map((p) => (
+        <article class="work-feature">
+          <div class="work-feature-text">
+            <h3 class="font-display text-text">
+              <a href={`/projects/${p.id}`}>{p.data.title}</a>
+            </h3>
+            <p class="work-meta">
+              {p.data.subtitle} · {p.data.period}
+            </p>
+            <p class="work-summary">{p.data.summary}</p>
+            <a href={`/projects/${p.id}`} class="work-link">
+              Read the case study <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          {p.data.metrics && (
+            <ul class="work-metrics">
+              {p.data.metrics.map((m) => (
+                <li>
+                  <b>
+                    {parts(m.value).map((part, i) => (
+                      <>
+                        {i > 0 && <span class="arrow"> → </span>}
+                        {part}
+                      </>
+                    ))}
+                  </b>
+                  <span>{m.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+
+    <h3 class="work-more-title font-display text-text">More work</h3>
+    <ul class="work-more">
+      {
+        more.map((p) => (
+          <li>
+            <a href={`/projects/${p.id}`} class="work-row">
+              <span class="work-row-name font-display">{p.data.title}</span>
+              <span class="work-row-meta">
+                {p.data.subtitle} · {p.data.period}
+              </span>
+              <span class="work-row-stack">{p.data.tags.slice(0, 3).join(' · ')}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .work-headline {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 56px;
+  }
+
+  .work-feature {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  @media (min-width: 768px) {
+    .work-feature {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 48px;
+    }
+  }
+  .work-feature h3 {
+    font-size: clamp(30px, 3.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .work-meta {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .work-summary {
+    margin: 18px 0 24px;
+    max-width: 52ch;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  .work-link {
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  }
+  .work-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  .work-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    align-self: start;
+    background: var(--color-rule);
+    border: 1px solid var(--color-rule);
+    border-radius: 14px;
+    overflow: hidden;
+    list-style: none;
+  }
+  .work-metrics li {
+    background: var(--color-ground);
+    padding: 22px;
+  }
+  .work-metrics b {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+  .work-metrics .arrow {
+    color: var(--color-accent);
+  }
+  .work-metrics span:not(.arrow) {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  .work-more-title {
+    margin-top: 40px;
+    padding-top: 48px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .work-more {
+    margin-top: 24px;
+    list-style: none;
+  }
+  .work-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px 24px;
+    padding: 18px 8px;
+    margin: 0 -8px;
+    border-bottom: 1px solid var(--color-rule);
+    transition: background 0.2s ease;
+  }
+  .work-row:hover {
+    background: var(--color-surface);
+  }
+  .work-row-name {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .work-row-meta,
+  .work-row-stack {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  @media (min-width: 768px) {
+    .work-row {
+      grid-template-columns: 1fr auto auto;
+      align-items: baseline;
+    }
+  }
+</style>
