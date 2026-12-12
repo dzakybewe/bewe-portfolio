@@ -47,12 +47,12 @@ const roles = [
 ];
 ---
 
-<section id="experience" class="w-full bg-cream-2 py-12 lg:py-20">
+<section id="experience" class="w-full bg-surface py-12 lg:py-20">
   <div class="max-w-container mx-auto px-7 lg:px-8">
     <p class="eyebrow">Experience</p>
-    <h2 class="experience-headline font-serif text-[26px] md:text-[28px] leading-[1.2] text-ink mb-8">
+    <h2 class="experience-headline font-display text-[26px] md:text-[28px] leading-[1.2] text-text mb-8">
       Real work, real<br />
-      <em class="italic text-accent">production apps</em>.
+      <em class="not-italic text-accent">production apps</em>.
     </h2>
 
     <div>
@@ -60,11 +60,11 @@ const roles = [
         roles.map((r, i) => (
           <div class:list={['experience-entry flex flex-col sm:flex-row sm:justify-between gap-3 sm:gap-8 py-[18px]', { 'border-t border-rule': i > 0 }]}>
             <div class="sm:max-w-[68%]">
-              <h3 class="font-serif text-[16px] text-ink">{r.role}</h3>
-              <p class="font-sans text-[13px] text-ink-mid mt-1">{r.company}</p>
+              <h3 class="font-display text-[16px] text-text">{r.role}</h3>
+              <p class="font-sans text-[14px] text-muted mt-1">{r.company}</p>
               <ul class="mt-3 flex flex-col gap-1.5">
                 {r.highlights.map((h) => (
-                  <li class="font-sans text-[13px] font-light leading-[1.7] text-ink-light flex gap-2">
+                  <li class="font-sans text-[14px] font-normal leading-[1.7] text-muted flex gap-2">
                     <span class="text-accent select-none">—</span>
                     <span>{h}</span>
                   </li>
@@ -72,7 +72,7 @@ const roles = [
               </ul>
             </div>
             <div class="flex sm:flex-col items-center sm:items-end gap-3 sm:gap-2 shrink-0">
-              <span class="font-sans text-[11px] uppercase tracking-[1.5px] text-ink-light text-right">
+              <span class="font-sans text-[14px] uppercase tracking-[1.5px] text-muted text-right">
                 {r.period}
               </span>
               <span class="remote-badge">{r.type}</span>
@@ -86,11 +86,11 @@ const roles = [
 
 <style>
   .remote-badge {
-    font-family: var(--font-sans);
-    font-size: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: var(--color-ink-light);
+    color: var(--color-muted);
     border: 0.5px solid var(--color-rule);
     padding: 3px 8px;
     border-radius: 2px;

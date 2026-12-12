@@ -21,12 +21,12 @@ const { title, subtitle, period, tags, summary, highlights, links } = entry.data
   <Nav home={false} />
   <main class="page-fade">
     <!-- Header -->
-    <section class="w-full bg-cream-2 pt-28 pb-12 lg:pt-32 lg:pb-16">
+    <section class="w-full bg-surface pt-28 pb-12 lg:pt-32 lg:pb-16">
       <div class="max-w-container mx-auto px-7 lg:px-8">
         <a href="/#projects" class="back-link">← Back to projects</a>
 
         <p class="eyebrow mt-6">{subtitle} · {period}</p>
-        <h1 class="font-serif text-[26px] md:text-[36px] leading-[1.15] text-ink mb-4">
+        <h1 class="font-display text-[26px] md:text-[36px] leading-[1.15] text-text mb-4">
           {title}
         </h1>
 
@@ -36,14 +36,14 @@ const { title, subtitle, period, tags, summary, highlights, links } = entry.data
 
         <hr class="hairline mb-5" />
 
-        <p class="font-sans text-[16px] font-light leading-[1.8] text-ink-mid max-w-[60ch]">
+        <p class="font-sans text-[16px] font-normal leading-[1.8] text-muted max-w-[60ch]">
           {summary}
         </p>
       </div>
     </section>
 
     <!-- Content -->
-    <section class="w-full bg-cream py-12 lg:py-16">
+    <section class="w-full bg-ground py-12 lg:py-16">
       <div class="max-w-content mx-auto px-7 lg:px-8">
         <div class="prose-body">
           <Content />
@@ -54,7 +54,7 @@ const { title, subtitle, period, tags, summary, highlights, links } = entry.data
           <ul class="flex flex-col gap-2">
             {
               highlights.map((h) => (
-                <li class="font-sans text-[16px] font-light leading-[1.7] text-ink-mid flex gap-2">
+                <li class="font-sans text-[16px] font-normal leading-[1.7] text-muted flex gap-2">
                   <span class="text-accent select-none">—</span>
                   <span>{h}</span>
                 </li>
@@ -111,18 +111,18 @@ const { title, subtitle, period, tags, summary, highlights, links } = entry.data
 <style>
   .back-link {
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--color-ink-light);
+    color: var(--color-muted);
     transition: color 0.2s ease;
   }
   .back-link:hover {
     color: var(--color-accent);
   }
   .case-link {
-    font-family: var(--font-sans);
-    font-size: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--color-accent);

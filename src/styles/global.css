@@ -2,44 +2,38 @@
 
 /* ── Design tokens ───────────────────────────────────────────────
    Declared in @theme so Tailwind v4 emits both utility classes
-   (bg-cream, text-ink-mid, font-serif, max-w-container, …) and the
-   matching CSS variables (var(--color-cream), var(--font-serif), …)
+   (bg-ground, text-muted, font-display, max-w-container, …) and the
+   matching CSS variables (var(--color-ground), var(--font-display), …)
    used in the custom CSS below. */
 @theme {
-  /* colors */
-  --color-cream: #FDFBF6;
-  --color-cream-2: #F5F0E8;
-  --color-ink: #1C1208;
-  --color-ink-mid: #6A5540;
-  --color-ink-light: #7A6048;
-  --color-rule: #E2D5C0;
-  --color-accent: #2A6B5E;
-  --color-accent-light: #E2F2EF;
-  --color-accent-border: #5AA090;
-  --color-dark: #1C1208;
-  --color-dark-2: #130E06;
-  --color-dark-rule: #2A2010;
-  --color-dark-text: #C9B99A;
-  --color-dark-muted: #93805B;
+  /* colors: graphite ground, one orange accent (see DESIGN.md) */
+  --color-ground: #121110;
+  --color-ground-deep: #0C0B0A;
+  --color-surface: #1B1A18;
+  --color-rule: #2B2926;
+  --color-text: #EDEAE4;
+  --color-muted: #A39E95;
+  --color-accent: #FF6A1F;
+  --color-accent-soft: #2A1710;
+  --color-accent-border: #7A3412;
 
   /* fonts */
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* container widths → max-w-container / max-w-content */
   --container-container: 1100px;
   --container-content: 720px;
 }
 
-/* TODO: Add dark mode overrides here if dark mode support is wanted later */
-
 /* NOTE: do not add an unlayered `* { margin:0; padding:0 }` reset here —
    unlayered rules beat Tailwind's @layer utilities, which would cancel
    every px-/py-/mx-/mb- utility. Tailwind's preflight already resets these. */
 
 html {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-ground);
+  color: var(--color-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -68,7 +62,7 @@ html.lenis body {
 #loader {
   position: fixed;
   inset: 0;
-  background: var(--color-dark);
+  background: var(--color-ground);
   z-index: 9999;
   display: flex;
   flex-direction: column;
@@ -77,15 +71,15 @@ html.lenis body {
   gap: 20px;
 }
 #loader-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 24px;
-  color: var(--color-dark-text);
+  color: var(--color-text);
   opacity: 0;
 }
 #loader-bar-track {
   width: 160px;
   height: 0.5px;
-  background: var(--color-dark-rule);
+  background: var(--color-rule);
 }
 #loader-bar {
   height: 100%;
@@ -101,7 +95,7 @@ html.lenis body {
   align-items: center;
   gap: 8px;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 3px;
   color: var(--color-accent);
@@ -120,10 +114,10 @@ html.lenis body {
   align-items: center;
   gap: 8px;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: var(--color-ink-light);
+  color: var(--color-muted);
   margin-bottom: 16px;
 }
 .section-label::after {
@@ -136,12 +130,12 @@ html.lenis body {
 /* Tag / tech pill */
 .tag {
   display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   color: var(--color-accent);
-  background: var(--color-accent-light);
+  background: var(--color-accent-soft);
   border: 0.5px solid var(--color-accent-border);
   padding: 3px 8px;
   border-radius: 2px;
@@ -168,7 +162,7 @@ html.lenis body {
   border-top: 0.5px solid var(--color-rule);
 }
 .project-row:hover {
-  background: var(--color-cream-2);
+  background: var(--color-surface);
 }
 .row-arrow {
   font-size: 14px;
@@ -186,16 +180,16 @@ html.lenis body {
   font-size: 16px;
   font-weight: 300;
   line-height: 2;
-  color: var(--color-ink-mid);
+  color: var(--color-muted);
 }
 .prose-body p + p {
   margin-top: 1.4em;
 }
 .prose-body h2,
 .prose-body h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 20px;
-  color: var(--color-ink);
+  color: var(--color-text);
   margin-top: 1.6em;
   margin-bottom: 0.6em;
 }
@@ -214,5 +208,5 @@ html.lenis body {
   font-size: 16px;
   font-weight: 300;
   line-height: 1.9;
-  color: var(--color-ink-mid);
+  color: var(--color-muted);
 }
