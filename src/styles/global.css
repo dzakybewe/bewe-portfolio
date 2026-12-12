@@ -90,6 +90,40 @@ html.lenis body {
   background: var(--color-rule);
 }
 
+/* Headline numbers (Work cards + case-study pages) */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  align-self: start;
+  background: var(--color-rule);
+  border: 1px solid var(--color-rule);
+  border-radius: 14px;
+  overflow: hidden;
+  list-style: none;
+}
+.metrics li {
+  background: var(--color-ground);
+  padding: 22px;
+}
+.metrics b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.metrics .arrow {
+  color: var(--color-accent);
+}
+.metrics span:not(.arrow) {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
 /* Tag / tech pill */
 .tag {
   display: inline-block;
