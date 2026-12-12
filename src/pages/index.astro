@@ -33,7 +33,7 @@ import Footer from '../components/Footer.astro';
   function revealHero() {
     if (prefersReduced) return;
     gsap.from(
-      ['.site-nav', '.hero-headline', '.hero-role', '.hero-body', '.hero-ctas', '.hero-visual'],
+      ['.site-nav', '.hero-headline', '.hero-role', '.hero-body', '.hero-ctas'],
       {
         opacity: 0,
         y: 16,
