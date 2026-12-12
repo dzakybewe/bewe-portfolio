@@ -13,14 +13,14 @@ const hasThumb = (slug: string) =>
   fs.existsSync(path.join(process.cwd(), 'public', 'projects', `${slug}.png`));
 ---
 
-<section id="projects" class="w-full bg-cream py-12 lg:py-20">
+<section id="projects" class="w-full bg-ground py-12 lg:py-20">
   <div class="max-w-container mx-auto px-7 lg:px-8">
     <p class="eyebrow">Projects</p>
-    <h2 class="projects-headline font-serif text-[26px] md:text-[28px] leading-[1.2] text-ink mb-3">
+    <h2 class="projects-headline font-display text-[26px] md:text-[28px] leading-[1.2] text-text mb-3">
       Things I've<br />
-      built and <em class="italic text-accent">shipped</em>.
+      built and <em class="not-italic text-accent">shipped</em>.
     </h2>
-    <p class="projects-headline font-sans text-[13px] text-ink-light mb-8">
+    <p class="projects-headline font-sans text-[14px] text-muted mb-8">
       Click any project to read the full case study.
     </p>
 
@@ -45,15 +45,15 @@ const hasThumb = (slug: string) =>
             <div class="project-card-body">
               <span class="card-arrow" aria-hidden="true">↗</span>
 
-              <span class="font-serif text-[15px] text-rule">
+              <span class="font-display text-[15px] text-rule">
                 {String(p.data.order).padStart(2, '0')}
               </span>
 
               <div class="min-w-0">
-                <h3 class="font-serif text-[24px] md:text-[28px] leading-[1.15] text-ink">
+                <h3 class="font-display text-[24px] md:text-[28px] leading-[1.15] text-text">
                   {p.data.title}
                 </h3>
-                <p class="font-sans text-[15px] text-ink-light mt-1">
+                <p class="font-sans text-[15px] text-muted mt-1">
                   {p.data.subtitle} · {p.data.period}
                 </p>
               </div>
@@ -81,7 +81,7 @@ const hasThumb = (slug: string) =>
     display: grid;
     grid-template-columns: 1fr;
     border: 0.5px solid var(--color-rule);
-    background: var(--color-cream);
+    background: var(--color-ground);
     overflow: hidden;
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
@@ -95,7 +95,7 @@ const hasThumb = (slug: string) =>
   .project-card:hover {
     border-color: var(--color-accent-border);
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px -18px rgba(28, 18, 8, 0.35);
+    box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.45);
   }
 
   /* Thumbnail — fixed box, cover-cropped */
@@ -108,17 +108,17 @@ const hasThumb = (slug: string) =>
   .project-thumb-placeholder {
     width: 100%;
     height: 280px;
-    background: #2a2010;
+    background: var(--color-surface);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .project-thumb-placeholder span {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: #3a3020;
+    color: var(--color-rule);
   }
 
   /* Content area — spread over full card height: number top, title center,

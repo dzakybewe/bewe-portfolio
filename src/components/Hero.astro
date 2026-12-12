@@ -2,7 +2,7 @@
 // Hero — first section, dark background, two columns (text + photo).
 ---
 
-<section class="hero w-full bg-dark text-dark-text">
+<section class="hero w-full bg-ground text-text">
   <div
     class="max-w-container mx-auto px-7 lg:px-8 grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-10 md:gap-12 items-center"
   >
@@ -14,14 +14,14 @@
       </p>
 
       <h1
-        class="hero-headline font-serif text-[34px] md:text-[44px] leading-[1.15] text-cream mb-3"
+        class="hero-headline font-display text-[34px] md:text-[44px] leading-[1.15] text-text mb-3"
       >
         Dzaky
-        <em class="italic text-accent">Wardana</em>
+        <em class="not-italic text-accent">Wardana</em>
       </h1>
 
       <p
-        class="hero-body font-sans text-[16px] font-light leading-[1.9] text-dark-text max-w-[46ch] mb-6"
+        class="hero-body font-sans text-[16px] font-normal leading-[1.9] text-text max-w-[46ch] mb-6"
       >
         I turn real problems into things people can actually use, mostly on
         mobile, but open to wherever that takes me.
@@ -70,7 +70,7 @@
   /* Eyebrow on dark background */
   .eyebrow-dark {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 3px;
     color: var(--color-accent);
@@ -88,9 +88,9 @@
     align-items: center;
     gap: 7px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 14px;
     color: var(--color-accent);
-    background: var(--color-accent-light);
+    background: var(--color-accent-soft);
     border: 0.5px solid var(--color-accent-border);
     padding: 4px 14px;
     border-radius: 20px;
@@ -105,24 +105,24 @@
   /* CTAs — adapted for the dark hero */
   .cta-primary {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--color-ink);
-    background: var(--color-cream);
-    padding: 10px 22px;
-    border-radius: 0;
-    transition: opacity 0.2s ease;
+    color: var(--color-ground);
+    background: var(--color-text);
+    padding: 12px 24px;
+    border-radius: 999px;
+    transition: background 0.25s ease;
   }
   .cta-primary:hover {
-    opacity: 0.85;
+    background: var(--color-accent);
   }
   .cta-secondary {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--color-dark-text);
+    color: var(--color-text);
     transition: color 0.2s ease;
   }
   .cta-secondary:hover {
@@ -134,17 +134,17 @@
     width: 100%;
     max-width: 300px;
     aspect-ratio: 300 / 380;
-    background: #2a2010;
-    border: 0.5px solid #3a3020;
+    background: var(--color-surface);
+    border: 0.5px solid var(--color-rule);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .photo-placeholder span {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: #3a3020;
+    color: var(--color-rule);
   }
 </style>
