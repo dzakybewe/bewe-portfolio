@@ -18,13 +18,13 @@ const parts = (value: string) => value.split(' → ');
         <article class="work-feature">
           <div class="work-feature-text">
             <h3 class="font-display text-text">
-              <a href={`/projects/${p.id}`}>{p.data.title}</a>
+              <a href={`/projects/${p.id}`} data-cursor="View">{p.data.title}</a>
             </h3>
             <p class="work-meta">
               {p.data.subtitle} · {p.data.period}
             </p>
             <p class="work-summary">{p.data.summary}</p>
-            <a href={`/projects/${p.id}`} class="work-link">
+            <a href={`/projects/${p.id}`} class="work-link" data-cursor="View">
               Read the case study <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -55,7 +55,7 @@ const parts = (value: string) => value.split(' → ');
       {
         more.map((p) => (
           <li>
-            <a href={`/projects/${p.id}`} class="work-row">
+            <a href={`/projects/${p.id}`} class="work-row" data-cursor="View">
               <span class="work-row-name font-display">{p.data.title}</span>
               <span class="work-row-meta">
                 {p.data.subtitle} · {p.data.period}
