@@ -1,50 +1,55 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+
 const links = [
-  { label: "dzakybewe@gmail.com", href: "mailto:dzakybewe@gmail.com" },
-  {
-    label: "linkedin.com/in/dzakybewe",
-    href: "https://www.linkedin.com/in/dzakybewe/",
-  },
-  { label: "github.com/dzakybewe", href: "https://github.com/dzakybewe" },
-  { label: "gitlab.com/dzakybewe", href: "https://gitlab.com/dzakybewe" },
+  { label: 'dzakybewe@gmail.com', href: 'mailto:dzakybewe@gmail.com' },
+  { label: 'linkedin.com/in/dzakybewe', href: 'https://www.linkedin.com/in/dzakybewe/' },
+  { label: 'github.com/dzakybewe', href: 'https://github.com/dzakybewe' },
+  { label: 'gitlab.com/dzakybewe', href: 'https://gitlab.com/dzakybewe' },
 ];
+
+// The CV button goes live as soon as a PDF exists at public/cv.pdf — no code
+// change needed. Until then it shows an honest "coming soon" instead of a dead link.
+const hasCv = fs.existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
 ---
 
-<section
-  id="contact"
-  class="contact-section w-full bg-dark text-dark-text py-12 lg:py-20"
->
+<section id="contact" class="contact-section w-full bg-surface text-text py-16 lg:py-24">
   <div class="max-w-container mx-auto px-7 lg:px-8">
-    <p class="eyebrow">Contact</p>
-    <h2
-      class="contact-headline font-serif text-[26px] md:text-[28px] leading-[1.2] text-cream mb-3"
-    >
-      If you're hiring someone who <br />
-      turns problems into <em class="italic text-accent">things people use</em>,
-      <br />
-      let's talk.
+    <h2 class="contact-headline font-display">
+      Let's talk.
     </h2>
-    <p
-      class="contact-body font-sans text-[16px] font-light leading-[1.9] text-dark-text max-w-[52ch] mb-8"
-    >
-      I'm looking for a full-time role in mobile development. Jakarta-based, open to remote.
+    <p class="contact-body font-sans text-[18px] leading-[1.7] text-muted max-w-[52ch] mb-10">
+      I'm looking for a full-time role as a software engineer. Jakarta-based,
+      open to remote.
     </p>
 
-    <div class="max-w-140">
+    <div class="contact-actions">
       {
-        links.map((link, i) => (
+        hasCv ? (
+          <a href="/cv.pdf" class="cta-primary" download="Dzaky-Wardana-CV.pdf">
+            Download CV
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" />
+            </svg>
+          </a>
+        ) : (
+          <span class="cv-soon">CV coming soon</span>
+        )
+      }
+    </div>
+
+    <div class="contact-list">
+      {
+        links.map((link) => (
           <a
             href={link.href}
-            class:list={["contact-link", { "border-t": i > 0 }]}
-            target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={
-              link.href.startsWith("http") ? "noopener noreferrer" : undefined
-            }
+            class="contact-link"
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
           >
-            <span class="font-sans text-[13px]">{link.label}</span>
-            <span class="contact-arrow" aria-hidden="true">
-              ↗
-            </span>
+            <span class="font-mono text-[14px]">{link.label}</span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
           </a>
         ))
       }
@@ -53,17 +58,53 @@ const links = [
 </section>
 
 <style>
-  .contact-section {
-    border-top: 2px solid var(--color-ink);
+  .contact-headline {
+    font-size: clamp(44px, 7vw, 96px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    color: var(--color-text);
+    margin-bottom: 28px;
+  }
+  .contact-actions {
+    margin-bottom: 48px;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-ground);
+    background: var(--color-text);
+    padding: 14px 24px;
+    border-radius: 999px;
+    transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cta-primary:hover {
+    background: var(--color-accent);
+  }
+  .cv-soon {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-muted);
+    border: 1px dashed var(--color-rule);
+    border-radius: 999px;
+    padding: 12px 22px;
+  }
+  .contact-list {
+    max-width: 560px;
+    border-top: 1px solid var(--color-rule);
   }
   .contact-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 14px 0;
-    color: var(--color-dark-text);
-    border-color: var(--color-dark-rule);
+    padding: 16px 0;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-rule);
     transition: color 0.2s ease;
   }
   .contact-link:hover {
@@ -71,10 +112,8 @@ const links = [
   }
   .contact-arrow {
     font-size: 14px;
-    color: var(--color-dark-muted);
-    transition:
-      color 0.2s ease,
-      transform 0.2s ease;
+    color: var(--color-muted);
+    transition: color 0.2s ease, transform 0.2s ease;
   }
   .contact-link:hover .contact-arrow {
     color: var(--color-accent);

@@ -3,6 +3,12 @@ title: Kalla Friends
 subtitle: Mobile · PT DOT Indonesia
 period: Aug – Dec 2024
 order: 4
+featured: true
+metrics:
+  - value: Hive → ObjectBox
+    label: Offline database migration
+  - value: Live
+    label: On the App Store
 tags:
   - Flutter
   - ObjectBox

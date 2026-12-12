@@ -4,21 +4,19 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-import Writing from '../components/Writing.astro';
+import Work from '../components/Work.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout loader={true}>
+<Layout>
   <span id="top"></span>
   <Nav />
-  <main>
+  <main id="main">
     <Hero />
-    <About />
+    <Work />
     <Experience />
-    <Projects />
-    <Writing />
+    <About />
     <Contact />
   </main>
   <Footer />
@@ -35,7 +33,7 @@ import Footer from '../components/Footer.astro';
   function revealHero() {
     if (prefersReduced) return;
     gsap.from(
-      ['.site-nav', '.hero-eyebrow', '.hero-headline', '.hero-body', '.hero-ctas', '.hero-photo'],
+      ['.site-nav', '.hero-headline', '.hero-role', '.hero-body', '.hero-ctas'],
       {
         opacity: 0,
         y: 16,
@@ -64,17 +62,16 @@ import Footer from '../components/Footer.astro';
 
   function initReveals() {
     // Selectors are section-scoped so an element that matches more than one
-    // class (e.g. a writing row also carries .project-row) is never tweened
+    // class (an element that carries two section classes) is never tweened
     // by two triggers — double targeting could leave it stuck at opacity 0.
+    revealOnScroll('#experience .experience-entry', '#experience');
+    revealOnScroll(['#work .work-headline', '#work .work-feature', '#work .work-more-title', '#work .work-row'], '#work');
     revealOnScroll(
-      ['#about .about-headline', '#about .about-body', '#about .education-entry', '#about .glance-row'],
+      ['#about .about-headline', '#about .about-lead', '#about .about-body', '#about .education-entry', '#about .glance-row'],
       '#about'
     );
-    revealOnScroll('#experience .experience-entry', '#experience');
-    revealOnScroll(['#projects .projects-headline', '#projects .project-card'], '#projects');
-    revealOnScroll(['#writing .writing-headline', '#writing .writing-row', '#writing .writing-empty'], '#writing');
     revealOnScroll(
-      ['#contact .contact-headline', '#contact .contact-body', '#contact .contact-link'],
+      ['#contact .contact-headline', '#contact .contact-body', '#contact .contact-actions', '#contact .contact-link'],
       '#contact'
     );
   }
@@ -94,7 +91,7 @@ import Footer from '../components/Footer.astro';
       .forEach((link) => link.classList.add('active'));
   }
 
-  ['about', 'experience', 'projects', 'writing', 'contact'].forEach((id) => {
+  ['work', 'experience', 'about', 'contact'].forEach((id) => {
     ScrollTrigger.create({
       trigger: `#${id}`,
       start: 'top center',
@@ -109,26 +106,6 @@ import Footer from '../components/Footer.astro';
   // Recalculate trigger positions once everything (fonts, images, Lenis) settles.
   window.addEventListener('load', () => ScrollTrigger.refresh());
 
-  // Loading screen — runs only on the first visit of a session. On back
-  // navigation from inner pages (or any later homepage hit) the flag is set,
-  // so we skip the loader and show content immediately.
-  const loader = document.getElementById('loader');
-  const hasLoaded = sessionStorage.getItem('hasLoaded');
-
-  if (loader && !prefersReduced && !hasLoaded) {
-    gsap
-      .timeline({
-        onComplete: () => {
-          loader.style.display = 'none';
-          revealHero();
-          sessionStorage.setItem('hasLoaded', 'true');
-        },
-      })
-      .to('#loader-name', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' })
-      .to('#loader-bar', { width: '100%', duration: 1.0, ease: 'power1.inOut' }, '-=0.2')
-      .to('#loader', { opacity: 0, duration: 0.4, ease: 'power2.in' }, '+=0.2');
-  } else if (loader) {
-    loader.style.display = 'none';
-    sessionStorage.setItem('hasLoaded', 'true');
-  }
+  // No loading screen: reveal the hero as soon as the page is ready.
+  revealHero();
 </script>

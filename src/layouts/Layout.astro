@@ -4,14 +4,11 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  /** Show the GSAP loading screen — homepage only. */
-  loader?: boolean;
 }
 
 const {
-  title = 'Dzaky Wardana — Mobile Developer',
-  description = 'Mobile developer from Jakarta. Flutter specialist, also builds web. Real production apps. Open to full-time roles.',
-  loader = false,
+  title = 'Dzaky Wardana — Software Engineer',
+  description = 'Software engineer from Jakarta. Started on mobile with Flutter, ships on the web too. Real production apps. Open to full-time roles.',
 } = Astro.props;
 ---
 
@@ -34,26 +31,16 @@ const {
     <!-- TODO: Add og:image once you have a social preview image. Place at public/og-image.png -->
     <!-- <meta property="og:image" content="https://yourdomain.com/og-image.png" /> -->
 
-    <!-- Google Fonts: DM Serif Display (+ italic) and Inter -->
+    <!-- Google Fonts: Bricolage Grotesque (display + body) and JetBrains Mono (data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    {
-      loader && (
-        <div id="loader">
-          <div id="loader-name">Dzaky Wardana</div>
-          <div id="loader-bar-track">
-            <div id="loader-bar" />
-          </div>
-        </div>
-      )
-    }
-
+    <a href="#main" class="skip-link">Skip to content</a>
     <slot />
 
     <script>
@@ -88,7 +75,7 @@ const {
           });
         });
 
-        // If we arrive from another page with a hash (e.g. /#projects), scroll to it.
+        // If we arrive from another page with a hash (e.g. /#work), scroll to it.
         if (window.location.hash) {
           const target = document.querySelector(window.location.hash);
           if (target) {

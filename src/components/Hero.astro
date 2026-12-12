@@ -1,150 +1,224 @@
 ---
-// Hero — first section, dark background, two columns (text + photo).
+// Hero — name, role and one line as real text. The visual slot (#hero-visual)
+// holds a static fallback today; the particle canvas mounts into it later.
 ---
 
-<section class="hero w-full bg-dark text-dark-text">
-  <div
-    class="max-w-container mx-auto px-7 lg:px-8 grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-10 md:gap-12 items-center"
-  >
-    <!-- Left: text -->
-    <div>
-      <p class="hero-eyebrow eyebrow-dark flex items-center gap-2 mb-3">
-        <span class="eyebrow-line"></span>
-        Mobile Developer · Flutter Specialist
-      </p>
+<section class="hero-stage w-full bg-ground text-text" id="hero-stage">
+  <div class="hero-sticky">
+    <!-- Particle canvas mounts here. Decorative only; the static SVG below is the fallback. -->
+    <div id="hero-visual" class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 320 420" class="hero-fallback" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="70" y="20" width="180" height="380" rx="32" />
+        <rect x="132" y="36" width="56" height="12" rx="6" fill="currentColor" stroke="none" />
+        <rect x="92" y="84" width="136" height="44" rx="10" fill="currentColor" stroke="none" opacity=".35" />
+        <rect x="92" y="148" width="136" height="44" rx="10" fill="currentColor" stroke="none" opacity=".35" />
+        <rect x="92" y="212" width="136" height="44" rx="10" class="accent-fill" stroke="none" />
+        <rect x="92" y="276" width="136" height="44" rx="10" fill="currentColor" stroke="none" opacity=".35" />
+        <rect x="92" y="340" width="90" height="28" rx="10" fill="currentColor" stroke="none" opacity=".2" />
+      </svg>
+    </div>
 
-      <h1
-        class="hero-headline font-serif text-[34px] md:text-[44px] leading-[1.15] text-cream mb-3"
-      >
-        Dzaky
-        <em class="italic text-accent">Wardana</em>
-      </h1>
-
-      <p
-        class="hero-body font-sans text-[16px] font-light leading-[1.9] text-dark-text max-w-[46ch] mb-6"
-      >
-        I turn real problems into things people can actually use, mostly on
-        mobile, but open to wherever that takes me.
-      </p>
-
-      <div class="hero-ctas flex flex-wrap items-center gap-5">
-        <span class="status-badge">
+    <div class="hero-content max-w-container mx-auto px-7 lg:px-8">
+      <div class="hero-copy">
+        <span class="status-badge hero-ctas">
           <span class="status-dot"></span>
           Open to work
         </span>
-      </div>
 
-      <div class="hero-ctas mt-6 flex flex-wrap items-center gap-6">
-        <a href="#projects" class="cta-primary">See my work</a>
-        <a href="#about" class="cta-secondary">Read about me →</a>
-      </div>
-    </div>
+        <h1 class="hero-headline font-display">Dzaky Wardana</h1>
 
-    <!-- Right: photo placeholder -->
-    <div class="hero-photo flex justify-center md:justify-end">
-      <!-- <div class="photo-placeholder">
-        <span>photo</span>
-      </div> -->
-      <img
-        src="/photo.jpg"
-        alt="Dzaky Wardana"
-        class="w-full h-full object-cover object-top"
-      />
+        <p class="hero-role font-display text-accent">Software Engineer</p>
+
+        <p class="hero-body font-sans text-[18px] leading-[1.7] text-muted max-w-[44ch]">
+          I turn real problems into things people can actually use. Started on
+          mobile, shipping on the web too.
+        </p>
+
+        <div class="hero-ctas mt-8">
+          <a href="#work" class="cta-primary">
+            See my work
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<script is:inline>
+  // Runs before first paint, so the stage gets its final height up front (no layout shift).
+  (function () {
+    var stage = document.getElementById('hero-stage');
+    if (!stage) return;
+    function hasWebGL() {
+      try {
+        var c = document.createElement('canvas');
+        return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      } catch (e) {
+        return false;
+      }
+    }
+    // ?hero=full|lite|still|fallback forces a tier, for testing on real devices.
+    var forced = new URLSearchParams(location.search).get('hero');
+    var tier;
+    if (['full', 'lite', 'still', 'fallback'].indexOf(forced) > -1) tier = forced;
+    else if (!hasWebGL()) tier = 'fallback';
+    else if (matchMedia('(prefers-reduced-motion: reduce)').matches) tier = 'still';
+    else {
+      // Phones and weak devices get the lite tier. Tablets keep the full one.
+      var small = matchMedia('(max-width: 767px)').matches;
+      var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+      tier = small || weak ? 'lite' : 'full';
+    }
+    stage.dataset.tier = tier;
+    if (tier === 'full' || tier === 'lite') stage.classList.add('hero--scroll');
+  })();
+</script>
+
+<script>
+  const stage = document.getElementById('hero-stage');
+  const container = document.getElementById('hero-visual');
+
+  async function init() {
+    if (!stage || !container) return;
+    const tier = stage.dataset.tier;
+    if (tier !== 'full' && tier !== 'lite' && tier !== 'still') return; // static SVG hero
+
+    try {
+      // Three.js loads only when a tier needs it, after the page is interactive.
+      const { mountParticleHero } = await import('../scripts/hero-particles');
+      await mountParticleHero({ stage, container, tier });
+      stage.classList.add('hero--3d');
+    } catch {
+      // WebGL init failed: keep the static SVG hero and drop the scroll stage.
+      stage.dataset.tier = 'fallback';
+      stage.classList.remove('hero--scroll');
+    }
+  }
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => init(), { timeout: 600 });
+  } else {
+    setTimeout(init, 0);
+  }
+</script>
+
 <style>
-  .hero {
-    min-height: 100vh;
+  /* One screen by default (no JS, no WebGL, reduced motion). The inline script
+     adds .hero--scroll before first paint when a morphing tier will run. */
+  .hero-stage {
+    height: 100vh;
+    position: relative;
+  }
+  .hero-stage.hero--scroll {
+    height: 240vh;
+  }
+  @media (min-width: 768px) {
+    .hero-stage.hero--scroll {
+      height: 300vh;
+    }
+  }
+  .hero-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
-    /* clear the fixed 64px nav, plus breathing room */
-    padding-top: 96px;
-    padding-bottom: 64px;
+    justify-content: center;
+    color: var(--color-text);
   }
-  .hero > div {
-    width: 100%;
+  @media (min-width: 768px) {
+    .hero-visual {
+      justify-content: flex-end;
+      padding-right: 14%;
+    }
+  }
+  .hero-fallback {
+    width: min(60%, 260px);
+    height: auto;
+    opacity: 0.85;
+  }
+  .hero-fallback .accent-fill {
+    fill: var(--color-accent);
+  }
+  /* Once the canvas is live the static fallback steps aside. */
+  .hero--3d .hero-fallback {
+    display: none;
   }
 
-  /* Eyebrow on dark background */
-  .eyebrow-dark {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: var(--color-accent);
+  .hero-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8vh;
+    pointer-events: none;
   }
-  .eyebrow-line {
-    display: inline-block;
-    width: 24px;
-    height: 0.5px;
-    background: var(--color-accent);
+  .hero-copy {
+    pointer-events: auto;
+    max-width: 560px;
   }
 
-  /* Status badge */
+  .hero-headline {
+    font-size: clamp(52px, 8.4vw, 112px);
+    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    max-width: 9ch;
+    margin: 20px 0 0;
+  }
+  .hero-role {
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 500;
+    margin: 20px 0 12px;
+  }
+
   .status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-family: var(--font-sans);
-    font-size: 12px;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 14px;
     color: var(--color-accent);
-    background: var(--color-accent-light);
+    background: var(--color-accent-soft);
     border: 0.5px solid var(--color-accent-border);
     padding: 4px 14px;
-    border-radius: 20px;
+    border-radius: 999px;
   }
   .status-dot {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--color-accent);
   }
 
-  /* CTAs — adapted for the dark hero */
   .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-sans);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--color-ink);
-    background: var(--color-cream);
-    padding: 10px 22px;
-    border-radius: 0;
-    transition: opacity 0.2s ease;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-ground);
+    background: var(--color-text);
+    padding: 14px 24px;
+    border-radius: 999px;
+    transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .cta-primary:hover {
-    opacity: 0.85;
+    background: var(--color-accent);
   }
-  .cta-secondary {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--color-dark-text);
-    transition: color 0.2s ease;
+  .cta-primary svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .cta-secondary:hover {
-    color: var(--color-accent);
-  }
-
-  /* Photo placeholder */
-  .photo-placeholder {
-    width: 100%;
-    max-width: 300px;
-    aspect-ratio: 300 / 380;
-    background: #2a2010;
-    border: 0.5px solid #3a3020;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .photo-placeholder span {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: #3a3020;
+  .cta-primary:hover svg {
+    transform: translateY(3px);
   }
 </style>

@@ -3,6 +3,12 @@ title: Kartika Jasa Karya
 subtitle: Web · Freelance
 period: Mar – Apr 2026
 order: 2
+featured: true
+metrics:
+  - value: '< 3 weeks'
+    label: Delivered solo
+  - value: '12'
+    label: Page variants, EN and ID
 tags:
   - Next.js
   - Tailwind CSS

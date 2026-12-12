@@ -6,12 +6,12 @@ Living document for the Dzaky Wardana portfolio. Read this before working on the
 
 Personal portfolio for **Dzaky Wardana** — mobile & web developer, Jakarta. Audience: company recruiters. Goal: prove real, shipped production work, not prototypes.
 
-Design language: **"Warm Studio editorial"** — cream base, dark hero/contact, forest-teal accent, serif display headings on a sans body. Calm, print-like, generous whitespace.
+Design language: dark graphite ground, one orange accent, Bricolage Grotesque headlines with JetBrains Mono for data. See DESIGN.md.
 
 Structure:
-- `/` — single-page scroll homepage. Sections: Hero → About → Experience → Projects → Writing → Contact → Footer.
+- `/` — single-page scroll homepage. Sections: Hero → About → Experience → Projects → Contact → Footer (being reordered in the redesign, see docs/spec.md).
 - `/projects/[slug]` — dynamic case-study pages from content collection.
-- `/writing/[slug]` — dynamic article pages from content collection.
+- `/writing/*` — removed; redirects to `/` (configured in `astro.config.mjs`).
 
 Loader (GSAP timeline) + scroll reveals run on the homepage only. Inner pages just fade in; nav is forced to its solid "scrolled" state.
 
@@ -35,50 +35,35 @@ Key config facts:
 
 ## Design system (as implemented)
 
-Tokens declared once in `@theme {}` — Tailwind v4 emits both utility classes (`bg-cream`, `text-ink-mid`, `font-serif`, `max-w-container`) and CSS vars (`var(--color-cream)`).
+Direction: dark, one orange accent. Source of truth for intent is [DESIGN.md](DESIGN.md); tokens are declared once in `@theme {}` — Tailwind v4 emits both utility classes (`bg-ground`, `text-muted`, `font-display`, `max-w-container`) and CSS vars (`var(--color-ground)`).
 
 ### Colors
 
 | Token | Hex | Use |
 |---|---|---|
-| `cream` | `#FDFBF6` | page base |
-| `cream-2` | `#F5F0E8` | alt section bg, row hover |
-| `ink` | `#1C1208` | primary text |
-| `ink-mid` | `#6A5540` | body text |
-| `ink-light` | `#7A6048` | muted text, metadata |
-| `rule` | `#E2D5C0` | hairlines, borders |
-| `accent` | `#2A6B5E` | forest teal — links, eyebrows, emphasis |
-| `accent-light` | `#E2F2EF` | tag/badge fill |
-| `accent-border` | `#5AA090` | tag/badge border |
-| `dark` | `#1C1208` | hero + contact bg, loader |
-| `dark-2` | `#130E06` | footer bg |
-| `dark-rule` | `#2A2010` | dark-section hairlines |
-| `dark-text` | `#C9B99A` | text on dark |
-| `dark-muted` | `#93805B` | muted text on dark |
+| `ground` | `#121110` | page base |
+| `ground-deep` | `#0C0B0A` | footer |
+| `surface` | `#1B1A18` | raised panels, row hover |
+| `rule` | `#2B2926` | hairlines, borders |
+| `text` | `#EDEAE4` | primary text |
+| `muted` | `#A39E95` | body secondary, metadata |
+| `accent` | `#FF6A1F` | the one orange pop — links, emphasis, focus |
+| `accent-soft` | `#2A1710` | tag/badge fill |
+| `accent-border` | `#7A3412` | tag/badge border |
+
+One accent only. No second accent color, no gradients, no glass.
 
 ### Fonts
 
-- `font-serif` → `"DM Serif Display", Georgia, serif` — headlines only. Italic on exactly one emphasized word per headline.
-- `font-sans` → `"Inter", sans-serif` — everything else. Weights 300/400/500.
-- Loaded via Google Fonts in [src/layouts/Layout.astro](src/layouts/Layout.astro).
+- `font-display` / `font-sans` → Bricolage Grotesque (variable) — headlines and body.
+- `font-mono` → JetBrains Mono — data only: dates, tags, stack, metric values.
+- Loaded via Google Fonts in [src/layouts/Layout.astro](src/layouts/Layout.astro). No italics (emphasis words use `not-italic text-accent`).
 
-### Type scale (actual)
+### Type scale
 
-**16px body minimum, 14px hard floor** — never go below 14px on any text (WCAG/readability rule). Current sizes:
+**16px body minimum, 14px hard floor** — never go below 14px on any text (WCAG/readability rule). Hero headline 44px desktop / 34px mobile; section headlines 28/26px; inner-page H1 36/26px; prose H2/H3 20px; body 16px; nav, metadata, labels, tags 14px. Body line-height 1.8–2.
 
-| Element | Size |
-|---|---|
-| Hero headline | 44px desktop / 34px mobile |
-| Section headlines | 28px desktop / 26px mobile |
-| Inner-page H1 | 36px desktop / 26px mobile |
-| Prose H2/H3 | 20px |
-| Body / prose | 16px |
-| Nav links, back-link, metadata/dates | 13px |
-| Eyebrow / section-label | 11px |
-| Tags | 10px |
-| Case-links | 10px |
-
-Body/prose line-height 1.8–2; light weight (300) for long-form. Container widths: `max-w-container` = 1100px, `max-w-content` = 720px (inner pages).
+Container widths: `max-w-container` = 1100px, `max-w-content` = 720px (inner pages).
 
 ### Layout pattern
 
@@ -86,11 +71,15 @@ Every section: full-width `<section>` (bg edge-to-edge) + inner `max-w-container
 
 ### Nav states
 
-State-driven CSS (no JS color toggling). Default = transparent over dark hero → light text. `.scrolled` / `.menu-open` → cream bg + dark ink text. JS only toggles the `scrolled`/`menu-open` classes.
+State-driven CSS (no JS color toggling). Default = transparent over the hero. `.scrolled` / `.menu-open` → translucent graphite bg. JS only toggles the `scrolled`/`menu-open` classes.
 
 ## Commit convention
 
 **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, …).
+
+Use the global `commit-strategy` skill for every commit message and the `write-pr` skill for every PR.
+
+Redesign in progress: see [docs/spec.md](docs/spec.md) (GitHub issue #1). Branches: `main` = deployed, `dev` = integration. Every ticket branches from `dev` and its PR merges into `dev`. Never merge into `main` until Dzaky says so.
 
 **Hard rule — no AI attribution.** Never add `Co-authored-by`, `Co-author`, or any Claude/AI/tool attribution to commit messages or git config. Commits must appear as solely Dzaky's work. Git identity: `dzakybewe <dzakybewe@gmail.com>`.
 
@@ -126,26 +115,20 @@ Gotchas:
 - `links` is an optional object. If a project has no links, omit the `links:` key entirely — do **not** leave it present with only comments (parses as `null`, fails schema).
 - Any frontmatter string containing `:` must be quoted.
 
-## Adding a new article
-
-Drop a `.md` file in [src/content/writing/](src/content/writing/). Auto-appears on the homepage Writing list and gets a `/writing/[slug]` page. Schema:
-
-```yaml
----
-title: Article Title
-date: Jun 2026
-order: 1            # ascending
----
-
-Markdown body — rendered into the article page.
-```
-
 ## Pending TODOs
 
-- [ ] **Photo** — replace placeholder in [Hero.astro](src/components/Hero.astro). Add `public/photo.png`, swap the `.photo-placeholder` div for `<img src="/photo.png" alt="Dzaky Wardana" …>`.
 - [ ] **Logo** — replace text logo in [Nav.astro](src/components/Nav.astro) with `public/logo.svg` when ready.
 - [ ] **Domain** — set real domain in: `site:` in `astro.config.mjs`, canonical/OG tags in [Layout.astro](src/layouts/Layout.astro), and footer in [Footer.astro](src/components/Footer.astro).
 - [ ] **OG image** — add `public/og-image.png`, wire `og:image` in [Layout.astro](src/layouts/Layout.astro).
 - [ ] **Project links** — add real repo URLs: BiteWise (GitHub), Sakera Kendari (GitHub/GitLab). Kartika Jasa Karya and Umeds and Kalla Friends already have links.
-- [ ] **Articles** — 3 placeholder articles (`boring-technology`, `multi-tenant`, `shipping-solo`) — replace bodies with real writing.
 - [ ] **Dark mode** (optional) — hook left in [global.css](src/styles/global.css) if wanted later.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as GitHub issues on `dzakybewe/bewe-portfolio` (via `gh`). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` + `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.

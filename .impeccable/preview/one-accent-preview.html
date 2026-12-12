@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design preview: Dzaky Wardana portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #121110;
+    --surface: #1B1A18;
+    --rule: #2B2926;
+    --text: #EDEAE4;
+    --muted: #A39E95;
+    --accent: #FF6A1F;
+    --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  [data-ground="espresso"] { --ground: #1A1512; --surface: #241D19; --rule: #362C26; --text: #F2EADF; --muted: #AFA294; }
+  [data-accent="tangerine"] { --accent: #FF8A1F; }
+  [data-accent="tomato"]    { --accent: #F2542D; }
+  [data-accent="burnt"]     { --accent: #E5732E; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--ground); color: var(--text); }
+  body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 1.7; font-weight: 350; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--ground); }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0; font-weight: 400; }
+
+  /* Swatch picker (preview-only chrome) */
+  .picker { position: fixed; z-index: 10; right: 20px; bottom: 20px; display: flex; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 10px 8px 16px; }
+  .picker span { color: var(--muted); }
+  .picker button { width: 30px; height: 30px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+  .picker button[aria-pressed="true"] { border-color: var(--text) !important; }
+
+  /* Nav */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 5; transition: background .3s; }
+  nav.solid { background: color-mix(in srgb, var(--ground) 92%, transparent); border-bottom: 1px solid var(--rule); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+  nav .logo { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav ul a:hover { color: var(--text); }
+
+  /* Hero: sticky scroll stage */
+  .stage { height: 300vh; position: relative; }
+  .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 9vh; }
+  .hero-copy h1 { font-size: clamp(52px, 8.4vw, 112px); line-height: 0.95; font-weight: 600; letter-spacing: -0.035em; margin: 0; max-width: 9ch; }
+  .hero-copy .role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 22px; }
+  .hero-copy .role strong { font-weight: 500; font-size: 22px; color: var(--accent); }
+  .hero-copy .role p { margin: 0; color: var(--muted); max-width: 44ch; }
+  .cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 28px; padding: 14px 22px; border-radius: 999px; background: var(--text); color: var(--ground); text-decoration: none; font-weight: 500; transition: background .25s cubic-bezier(.16,1,.3,1); }
+  .cta:hover { background: var(--accent); }
+  .cta svg { width: 16px; height: 16px; }
+  .scroll-hint { position: absolute; right: 28px; bottom: 9vh; color: var(--muted); }
+
+  /* Sections */
+  section.block { padding: 140px 0 100px; }
+
+  h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0 0 56px; }
+  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--rule); }
+  .feature h3 { font-size: 40px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 10px; }
+  .feature .meta { color: var(--muted); }
+  .feature .summary { color: var(--muted); max-width: 52ch; margin: 18px 0 24px; }
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; align-self: start; }
+  .numbers div { background: var(--ground); padding: 22px; }
+  .numbers b { display: block; font-family: var(--font-mono); font-size: 30px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+  .numbers b .arrow { color: var(--accent); }
+  .numbers span { color: var(--muted); font-size: 15px; }
+  .shot { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .shot div { aspect-ratio: 9 / 16; max-height: 320px; border: 1px dashed var(--rule); border-radius: 18px; display: grid; place-items: center; color: var(--muted); }
+  .readmore { color: var(--text); font-weight: 500; }
+  .more { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .more li { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .more li .name { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .more li .mono { color: var(--muted); }
+  .type-note { color: var(--muted); max-width: 60ch; }
+  footer { padding: 120px 0 60px; }
+  footer .big { font-size: clamp(40px, 6vw, 80px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  footer .big a { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .feature { grid-template-columns: 1fr; }
+    .shot { grid-template-columns: 1fr 1fr; }
+    .shot div:nth-child(3) { display: none; }
+    .more li { grid-template-columns: 1fr; gap: 4px; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body data-accent="orange">
+
+<div class="picker" role="group" aria-label="Accent color">
+  <button class="g" data-g="graphite" aria-pressed="true" aria-label="Graphite background" style="background:#121110;border-color:#555"></button>
+  <button class="g" data-g="espresso" aria-pressed="false" aria-label="Espresso background" style="background:#1A1512;border-color:#555"></button>
+  <span class="mono" style="margin-left:6px">bg · orange</span>
+    <button style="background:#FF6A1F" data-a="orange" aria-pressed="true" aria-label="Diner orange"></button>
+  <button style="background:#FF8A1F" data-a="tangerine" aria-pressed="false" aria-label="Tangerine"></button>
+  <button style="background:#F2542D" data-a="tomato" aria-pressed="false" aria-label="Tomato"></button>
+  <button style="background:#E5732E" data-a="burnt" aria-pressed="false" aria-label="Burnt orange"></button>
+</div>
+
+<nav><div class="wrap">
+  <span class="logo">Dzaky Wardana</span>
+  <ul><li><a href="#work">Work</a></li><li><a href="#">Experience</a></li><li><a href="#">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<div class="stage" id="stage">
+  <div class="sticky">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="hero-copy"><div class="wrap">
+      <h1>Dzaky Wardana</h1>
+      <div class="role">
+        <strong>Software Engineer</strong>
+        <p>I turn real problems into things people can actually use. Started on mobile, shipping on the web too.</p>
+      </div>
+      <a class="cta" href="#work">See my work
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+      </a>
+    </div></div>
+    <span class="scroll-hint mono">scroll: phone → browser → you</span>
+  </div>
+</div>
+
+<section class="block" id="work"><div class="wrap">
+  <h2>Work</h2>
+
+  <article class="feature">
+    <div>
+      <h3>Umeds</h3>
+      <div class="meta mono">Mobile · PT Umma Bright Indonesia · Dec 2025 – Jun 2026</div>
+      <p class="summary">A learning platform for dental students. I took over an unmaintained Flutter app, fixed what users were actually hitting, and found that 20% of them were on iPads stuck in iPhone compatibility mode.</p>
+      <a class="readmore" href="#">Read the case study</a>
+    </div>
+    <div class="numbers">
+      <div><b>32%<span class="arrow"> → </span>85%</b><span>Crash-free, Android</span></div>
+      <div><b>57%<span class="arrow"> → </span>89%</b><span>Crash-free, iOS</span></div>
+      <div><b>500+</b><span>Weekly active users</span></div>
+      <div><b>20%</b><span>Users on iPad, fixed</span></div>
+    </div>
+    <div class="shot">
+      <div class="mono">screenshot</div><div class="mono">screenshot</div><div class="mono">screenshot</div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div>
+      <h3>Kartika Jasa Karya</h3>
+      <div class="meta mono">Web · Freelance · Mar – Apr 2026</div>
+      <p class="summary">A bilingual company site for a marine fuel supplier, built solo in under three weeks, designed for older clients who rarely use websites.</p>
+      <a class="readmore" href="#">Read the case study</a>
+    </div>
+    <div class="numbers">
+      <div><b>&lt; 3 wk</b><span>Delivered solo</span></div>
+      <div><b>12</b><span>Page variants, EN/ID</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div>
+      <h3>Kalla Friends</h3>
+      <div class="meta mono">Mobile · PT DOT Indonesia · Aug – Dec 2024</div>
+      <p class="summary">The official loyalty app for Kalla Group. I joined mid-project, migrated the offline-first database from Hive to ObjectBox, and built the vehicle service booking flow.</p>
+      <a class="readmore" href="#">Read the case study</a>
+    </div>
+    <div class="numbers">
+      <div><b>ObjectBox</b><span>Migrated from Hive, offline-first</span></div>
+      <div><b>Live</b><span>On the App Store</span></div>
+    </div>
+  </article>
+
+  <ul class="more">
+    <li><span class="name">BiteWise</span><span class="mono">Mobile · Bangkit 2024</span><span class="mono">Kotlin</span></li>
+    <li><span class="name">Sakera Kendari</span><span class="mono">Mobile · Freelance</span><span class="mono">Flutter</span></li>
+    <li><span class="name">Dotify</span><span class="mono">Mobile · DOT Indonesia</span><span class="mono">Flutter</span></li>
+  </ul>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="big">Let's talk. <a href="#">Email me</a></div>
+  <p class="type-note">Preview only: case-study copy shortened. One accent only. Fonts: Bricolage Grotesque, JetBrains Mono for data only.</p>
+</div></footer>
+
+<script>
+(() => {
+  const body = document.body;
+  document.querySelectorAll('.picker button[data-a]').forEach(b => b.addEventListener('click', () => {
+    body.dataset.accent = b.dataset.a;
+    document.querySelectorAll('.picker button[data-a]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  document.querySelectorAll('.picker button[data-g]').forEach(b => b.addEventListener('click', () => {
+    body.dataset.ground = b.dataset.g;
+    document.querySelectorAll('.picker button[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 760;
+  const N = small ? 900 : 2200;
+  let W, H, dpr, shapes = [], pts = [];
+
+  function sample(draw) {
+    const o = document.createElement('canvas'); o.width = W; o.height = H;
+    const g = o.getContext('2d'); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; draw(g);
+    const d = g.getImageData(0, 0, W, H).data, out = [];
+    for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) if (d[(y * W + x) * 4 + 3] > 128) out.push([x, y]);
+    const res = []; for (let i = 0; i < N; i++) res.push(out[Math.floor(Math.random() * out.length)] || [W/2, H/2]);
+    return res;
+  }
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+
+  function build() {
+    dpr = 1; W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    const cx = small ? W / 2 : W * 0.68, cy = small ? H * 0.32 : H * 0.42;
+    const s = Math.min(W, H) / (small ? 900 : 1000);
+    const phone = sample(g => {
+      g.lineWidth = 6 * s; const w = 250 * s, h = 500 * s;
+      rr(g, cx - w/2, cy - h/2, w, h, 44 * s); g.stroke();
+      rr(g, cx - 40*s, cy - h/2 + 18*s, 80*s, 18*s, 9*s); g.fill();
+      for (let i = 0; i < 4; i++) { rr(g, cx - w/2 + 30*s, cy - h/2 + 80*s + i * 90*s, w - 60*s, 60*s, 12*s); g.globalAlpha = .55; g.fill(); g.globalAlpha = 1; }
+    });
+    const browser = sample(g => {
+      g.lineWidth = 6 * s; const w = 640 * s, h = 410 * s;
+      rr(g, cx - w/2, cy - h/2, w, h, 18 * s); g.stroke();
+      g.fillRect(cx - w/2, cy - h/2 + 52*s, w, 5*s);
+      for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(cx - w/2 + 30*s + i*26*s, cy - h/2 + 26*s, 7*s, 0, 7); g.fill(); }
+      g.globalAlpha = .55; rr(g, cx - w/2 + 36*s, cy - h/2 + 90*s, w*0.5, 40*s, 8*s); g.fill();
+      for (let i = 0; i < 3; i++) { rr(g, cx - w/2 + 36*s + i*(w-72*s)/3, cy + 10*s, (w-72*s)/3 - 18*s, 120*s, 12*s); g.fill(); }
+      g.globalAlpha = 1;
+    });
+    const name = sample(g => {
+      g.font = `700 ${330 * s}px "Bricolage Grotesque", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('DW', cx, cy);
+    });
+    shapes = [phone, browser, name];
+    pts = phone.map(([x, y]) => ({ x: Math.random() * W, y: Math.random() * H, j: Math.random() * Math.PI * 2 }));
+  }
+
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  function progress() {
+    const st = document.getElementById('stage');
+    const max = st.offsetHeight - innerHeight;
+    return Math.min(1, Math.max(0, scrollY / max)) * 2;
+  }
+  let t0 = performance.now();
+  function frame(now) {
+    const p = reduce ? 0 : progress();
+    const i = Math.min(1, Math.floor(p)), f = ease(p - i);
+    const A = shapes[i], B = shapes[Math.min(2, i + 1)];
+    const cs = getComputedStyle(body); const accent = cs.getPropertyValue('--accent').trim();
+    const pal = { mustard: cs.getPropertyValue('--mustard').trim(), aqua: cs.getPropertyValue('--aqua').trim(), pink: cs.getPropertyValue('--pink').trim(), text: cs.getPropertyValue('--text').trim() };
+    ctx.clearRect(0, 0, W, H);
+    const intro = reduce ? 1 : Math.min(1, (now - t0) / 1600);
+    for (let k = 0; k < pts.length; k++) {
+      const q = pts[k];
+      let tx = A[k][0] + (B[k][0] - A[k][0]) * f, ty = A[k][1] + (B[k][1] - A[k][1]) * f;
+      if (!reduce) { tx += Math.sin(now / 900 + q.j) * 1.2; ty += Math.cos(now / 1100 + q.j) * 1.2; }
+      const k2 = reduce ? 1 : 0.06 + 0.1 * (1 - intro);
+      q.x += (tx - q.x) * k2; q.y += (ty - q.y) * k2;
+      ctx.fillStyle = k % 6 === 0 ? accent : pal.text;
+      ctx.globalAlpha = k % 6 === 0 ? 0.95 : 0.55;
+      ctx.fillRect(q.x, q.y, 2.2, 2.2);
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  const nav = document.querySelector('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > document.getElementById('stage').offsetHeight - 80));
+  document.fonts.ready.then(() => { build(); requestAnimationFrame(frame); });
+  addEventListener('resize', () => { build(); if (reduce) requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>
