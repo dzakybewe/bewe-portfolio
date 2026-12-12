@@ -11,7 +11,7 @@ const parts = (value: string) => value.split(' → ');
 
 <section id="work" class="w-full bg-ground py-16 lg:py-24">
   <div class="max-w-container mx-auto px-7 lg:px-8">
-    <h2 class="work-headline font-display text-text">Work</h2>
+    <h2 class="work-headline section-title">Work</h2>
 
     {
       featured.map((p) => (
@@ -70,14 +70,6 @@ const parts = (value: string) => value.split(' → ');
 </section>
 
 <style>
-  .work-headline {
-    font-size: clamp(36px, 5vw, 64px);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 56px;
-  }
-
   .work-feature {
     display: grid;
     grid-template-columns: 1fr;

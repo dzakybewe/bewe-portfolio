@@ -1,132 +1,190 @@
 ---
 const glance = [
-  { label: "Based in", value: "Jakarta, Indonesia" },
-  { label: "Degree", value: "Computer Science" },
-  { label: "GPA", value: "3.76 / 4.00" },
-  { label: "Primary stack", value: "Flutter · Next.js" },
-  { label: "Languages", value: "Bahasa Indonesia · English" },
-  { label: "Status", value: "Available immediately" },
+  { label: 'Based in', value: 'Jakarta, Indonesia' },
+  { label: 'Degree', value: 'Computer Science' },
+  { label: 'GPA', value: '3.76 / 4.00' },
+  { label: 'Primary stack', value: 'Flutter · Next.js' },
+  { label: 'Languages', value: 'Bahasa Indonesia · English' },
+  { label: 'Status', value: 'Available immediately' },
+];
+
+const education = [
+  {
+    title: 'Brawijaya University',
+    sub: 'Bachelor of Computer Science',
+    period: 'Aug 2021 – Jul 2025 · GPA 3.76 / 4.00',
+    note: 'Thesis: Sentiment Analysis of MyPertamina App User Reviews on Google Play Store Using XGBoost and Word2Vec Embedding Methods.',
+  },
+  {
+    title: 'Bangkit Academy 2024 — by Google, GoTo, Traveloka',
+    sub: 'Android Learning Path',
+    period: 'Feb – Jun 2024',
+    note: 'Built BiteWise, a personalized restaurant recommendation app, collaborating with ML and Cloud teams',
+  },
 ];
 ---
 
-<section id="about" class="w-full bg-ground py-12 lg:py-20">
-  <div
-    class="max-w-container mx-auto px-7 lg:px-8 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-10 md:gap-14"
-  >
-    <!-- Left: bio + education -->
-    <div>
-      <p class="eyebrow">About</p>
-      <h2
-        class="about-headline font-display text-[26px] md:text-[28px] leading-[1.2] text-text mb-3"
-      >
-        I care about what<br />
-        gets built, and <em class="not-italic text-accent">why</em>.
-      </h2>
-      <p
-        class="about-body font-sans text-[16px] font-normal leading-[1.9] text-muted max-w-[58ch] text-justify"
-      >
-        I'm a software developer with a focus on mobile, working mainly in
-        Flutter, with Next.js for the web. I care most about the part before the
-        code: understanding who's actually using the thing and what they
-        actually need. <br /><br />
-        Most recently, I worked as a Mobile Apps Developer Intern at PT Umma Bright
-        Indonesia, where I maintained and improved a Flutter app used by 500+ weekly
-        active users across iOS and Android, driving crash-free rates from 32% to
-        85% on Android and 58% to 89% on iOS.
-        <br /><br />
-        Before that, I worked across mobile and web at PT Digdaya Olah Teknologi Indonesia
-        (DOT Indonesia), and as a freelance developer delivering projects like a Point-of-Sale
-        system for Sakera Kendari and a bilingual company website for PT Kartika Jasa
-        Karya. I also worked with Kotlin during Bangkit Academy 2024 by Google, GoTo,
-        and Traveloka, collaborating with Machine Learning and Cloud Computing teams.
-        <br /><br />
-        I'm a Computer Science graduate from Brawijaya University, currently based
-        in Jakarta, looking for my next full-time role.
-      </p>
-    </div>
+<section id="about" class="w-full bg-ground py-16 lg:py-24">
+  <div class="max-w-container mx-auto px-7 lg:px-8 about-grid">
+    <!-- Left: photo + at a glance -->
+    <div class="about-side">
+      <img
+        src="/photo.jpg"
+        alt="Dzaky Wardana"
+        class="about-photo"
+        width="680"
+        height="850"
+        loading="lazy"
+      />
 
-    <!-- Right: at a glance + education (two boxed cards) -->
-    <div class="about-sidebar h-fit">
-      <div class="about-card">
-      <p class="section-label">At a glance</p>
-      <dl>
+      <dl class="about-glance">
         {
-          glance.map((row, i) => (
-            <div
-              class:list={[
-                "glance-row flex justify-between gap-4 py-3",
-                { "border-t border-rule": i > 0 },
-              ]}
-            >
-              <dt class="font-sans text-[14px] uppercase tracking-[1.5px] text-muted">
-                {row.label}
-              </dt>
-              <dd class="font-sans text-[14px] text-text text-right">
-                {row.value}
-              </dd>
+          glance.map((row) => (
+            <div class="glance-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
             </div>
           ))
         }
       </dl>
+    </div>
+
+    <!-- Right: bio + education -->
+    <div>
+      <h2 class="section-title about-headline">About</h2>
+      <p class="about-lead font-display">
+        I care about what gets built, and <em class="not-italic text-accent">why</em>.
+      </p>
+
+      <div class="about-body font-sans text-[16px] leading-[1.8] text-muted max-w-[60ch]">
+        <p>
+          I'm a software engineer who started on mobile with Flutter and builds
+          for the web with Next.js. I care most about the part before the code:
+          understanding who's actually using the thing and what they actually
+          need.
+        </p>
+        <p>
+          Most recently, I worked as a Mobile Apps Developer Intern at PT Umma
+          Bright Indonesia, where I maintained and improved a Flutter app used
+          by 500+ weekly active users across iOS and Android, driving
+          crash-free rates from 32% to 85% on Android and 58% to 89% on iOS.
+        </p>
+        <p>
+          Before that, I worked across mobile and web at PT Digdaya Olah
+          Teknologi Indonesia (DOT Indonesia), and as a freelance developer
+          delivering projects like a Point-of-Sale system for Sakera Kendari
+          and a bilingual company website for PT Kartika Jasa Karya. I also
+          worked with Kotlin during Bangkit Academy 2024 by Google, GoTo, and
+          Traveloka, collaborating with Machine Learning and Cloud Computing
+          teams.
+        </p>
+        <p>
+          I'm a Computer Science graduate from Brawijaya University, currently
+          based in Jakarta, looking for my next full-time role.
+        </p>
       </div>
 
-      <div class="about-card">
-      <p class="section-label">Education</p>
-
-      <div class="education-entry py-3">
-        <h3 class="font-display text-[16px] text-text">Brawijaya University</h3>
-        <p class="font-sans text-[14px] text-muted mt-1">
-          Bachelor of Computer Science
-        </p>
-        <p class="font-sans text-[14px] text-muted mt-1">
-          Aug 2021 – Jul 2025 · GPA 3.76 / 4.00
-        </p>
-        <p
-          class="font-sans text-[14px] font-normal leading-[1.7] text-muted mt-2 max-w-[60ch]"
-        >
-          Thesis: Sentiment Analysis of MyPertamina App User Reviews on Google
-          Play Store Using XGBoost and Word2Vec Embedding Methods.
-        </p>
-      </div>
-
-      <div class="education-entry py-3 border-t border-rule">
-        <h3 class="font-display text-[16px] text-text">
-          Bangkit Academy 2024 — by Google, GoTo, Traveloka
-        </h3>
-        <p class="font-sans text-[14px] text-muted mt-1">
-          Android Learning Path
-        </p>
-        <p class="font-sans text-[14px] text-muted mt-1">Feb – Jun 2024</p>
-        <p
-          class="font-sans text-[14px] font-normal leading-[1.7] text-muted mt-2 max-w-[60ch]"
-        >
-          Built BiteWise, a personalized restaurant recommendation app,
-          collaborating with ML and Cloud teams
-        </p>
-      </div>
+      <h3 class="about-sub font-display">Education</h3>
+      <div>
+        {
+          education.map((e) => (
+            <div class="education-entry">
+              <h4 class="font-display text-[20px] font-medium text-text">{e.title}</h4>
+              <p class="text-[16px] text-muted mt-1">{e.sub}</p>
+              <p class="font-mono text-[14px] text-muted mt-1">{e.period}</p>
+              <p class="text-[16px] leading-[1.7] text-muted mt-2 max-w-[60ch]">{e.note}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Sidebar holds two separate cards with a gap between them. */
-  .about-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
-  /* Boxed cards — set the At a Glance + Education column apart from the
-     plain bio prose on the left. */
-  .about-card {
-    background: var(--color-surface);
-    border: 0.5px solid var(--color-rule);
-    border-radius: 2px;
-    padding: 28px;
+  /* On small screens the heading and bio come first, photo and facts after. */
+  .about-side {
+    order: 2;
   }
-  @media (min-width: 1024px) {
-    .about-card {
-      padding: 32px;
+  @media (min-width: 900px) {
+    .about-side {
+      order: 0;
     }
+    .about-grid {
+      grid-template-columns: 340px 1fr;
+      gap: 72px;
+    }
+    .about-side {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+    }
+  }
+
+  .about-photo {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px;
+    border: 1px solid var(--color-rule);
+  }
+
+  .about-glance {
+    margin-top: 28px;
+    max-width: 340px;
+  }
+  .glance-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-rule);
+    font-size: 14px;
+  }
+  .glance-row dt {
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+  }
+  .glance-row dd {
+    text-align: right;
+    color: var(--color-text);
+  }
+
+  .about-headline {
+    margin-bottom: 24px;
+  }
+  .about-lead {
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--color-text);
+    margin-bottom: 28px;
+  }
+  .about-body p + p {
+    margin-top: 1.2em;
+  }
+  .about-sub {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+  .education-entry {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .education-entry:last-child {
+    border-bottom: 0;
   }
 </style>
