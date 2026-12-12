@@ -71,25 +71,6 @@ html.lenis body {
   margin-bottom: 56px;
 }
 
-/* Eyebrow (section opener) */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--color-accent);
-  margin-bottom: 14px;
-}
-.eyebrow::before {
-  content: "";
-  width: 24px;
-  height: 0.5px;
-  background: var(--color-accent);
-}
-
 /* Section label with rule extending to the right */
 .section-label {
   display: flex;
