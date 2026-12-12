@@ -32,7 +32,7 @@ const parts = (value: string) => value.split(' → ');
 
 <Layout title={`${title} — Dzaky Wardana`} description={summary}>
   <Nav home={false} />
-  <main id="main" class="page-fade">
+  <main id="main">
     <!-- Header -->
     <section class="w-full bg-ground pt-28 pb-12 lg:pt-36 lg:pb-16">
       <div class="max-w-container mx-auto px-7 lg:px-8">
@@ -260,11 +260,3 @@ const parts = (value: string) => value.split(' → ');
     color: var(--color-text);
   }
 </style>
-
-<script>
-  import { gsap } from 'gsap';
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReduced) {
-    gsap.from('.page-fade', { opacity: 0, y: 12, duration: 0.5, ease: 'power2.out' });
-  }
-</script>

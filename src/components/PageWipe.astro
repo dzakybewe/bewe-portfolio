@@ -1,0 +1,113 @@
+---
+// Page transition between the homepage and case studies: a graphite panel wipes up over
+// the page, the next page loads, then the panel wipes away. Skipped for reduced motion.
+---
+
+<div class="page-wipe" aria-hidden="true"><span></span></div>
+
+<style>
+  .page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    pointer-events: none;
+    background: var(--color-ground-deep);
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+  /* Accent edge on the leading side of the panel. */
+  .page-wipe span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: var(--color-accent);
+  }
+  /* Set before first paint when we arrive from a wipe, so there is no flash of the new page. */
+  :global(html.wipe-arriving) .page-wipe {
+    visibility: visible;
+    transform: translateY(0);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    try {
+      if (sessionStorage.getItem('wipe') === '1') {
+        document.documentElement.classList.add('wipe-arriving');
+        // Safety net: never leave the page covered if the script below fails to run.
+        setTimeout(function () {
+          document.documentElement.classList.remove('wipe-arriving');
+        }, 4000);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const wipe = document.querySelector<HTMLElement>('.page-wipe');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const EASE = 'power3.inOut';
+
+  function reset() {
+    if (!wipe) return;
+    gsap.set(wipe, { yPercent: 100, visibility: 'hidden', clearProps: 'transform' });
+    root.classList.remove('wipe-arriving');
+    sessionStorage.removeItem('wipe');
+  }
+
+  if (wipe) {
+    // Arriving: panel starts covering the page, then lifts away upward.
+    if (root.classList.contains('wipe-arriving')) {
+      sessionStorage.removeItem('wipe');
+      if (reduced) {
+        reset();
+      } else {
+        gsap.set(wipe, { yPercent: 0, visibility: 'visible' });
+        gsap.to(wipe, {
+          yPercent: -100,
+          duration: 0.7,
+          ease: EASE,
+          delay: 0.1,
+          onComplete: reset,
+        });
+      }
+    }
+
+    // Leaving: only between the homepage and case-study pages.
+    document.addEventListener('click', (e) => {
+      if (reduced || e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest('a');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      const toCase = url.pathname.startsWith('/projects/');
+      const toHome = url.pathname === '/' && location.pathname !== '/';
+      const fromCase = location.pathname.startsWith('/projects/');
+      if (!(toCase || (toHome && fromCase))) return;
+      if (url.pathname === location.pathname) return;
+
+      e.preventDefault();
+      sessionStorage.setItem('wipe', '1');
+      gsap.set(wipe, { yPercent: 100, visibility: 'visible' });
+      gsap.to(wipe, {
+        yPercent: 0,
+        duration: 0.55,
+        ease: EASE,
+        onComplete: () => {
+          location.href = url.href;
+        },
+      });
+    });
+
+    // Back/forward cache restores the page as it was: make sure the panel is out of the way.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) reset();
+    });
+  }
+</script>

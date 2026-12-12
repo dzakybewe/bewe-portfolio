@@ -214,3 +214,18 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Native scrollbar is hidden; a thin accent progress line (Cursor.astro) replaces it. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native cursor is hidden only once the custom one is running (mouse-like pointers). */
+html.cursor-enabled,
+html.cursor-enabled * {
+  cursor: none !important;
+}
