@@ -9,9 +9,9 @@ Personal portfolio for **Dzaky Wardana** — mobile & web developer, Jakarta. Au
 Design language: **"Warm Studio editorial"** — cream base, dark hero/contact, forest-teal accent, serif display headings on a sans body. Calm, print-like, generous whitespace.
 
 Structure:
-- `/` — single-page scroll homepage. Sections: Hero → About → Experience → Projects → Writing → Contact → Footer.
+- `/` — single-page scroll homepage. Sections: Hero → About → Experience → Projects → Contact → Footer (being reordered in the redesign, see docs/spec.md).
 - `/projects/[slug]` — dynamic case-study pages from content collection.
-- `/writing/[slug]` — dynamic article pages from content collection.
+- `/writing/*` — removed; redirects to `/` (configured in `astro.config.mjs`).
 
 Loader (GSAP timeline) + scroll reveals run on the homepage only. Inner pages just fade in; nav is forced to its solid "scrolled" state.
 
@@ -92,6 +92,10 @@ State-driven CSS (no JS color toggling). Default = transparent over dark hero �
 
 **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, …).
 
+Use the global `commit-strategy` skill for every commit message and the `write-pr` skill for every PR.
+
+Redesign in progress: see [docs/spec.md](docs/spec.md) (GitHub issue #1). Branches: `main` = deployed, `dev` = integration. Every ticket branches from `dev` and its PR merges into `dev`. Never merge into `main` until Dzaky says so.
+
 **Hard rule — no AI attribution.** Never add `Co-authored-by`, `Co-author`, or any Claude/AI/tool attribution to commit messages or git config. Commits must appear as solely Dzaky's work. Git identity: `dzakybewe <dzakybewe@gmail.com>`.
 
 ## Adding a new project
@@ -126,20 +130,6 @@ Gotchas:
 - `links` is an optional object. If a project has no links, omit the `links:` key entirely — do **not** leave it present with only comments (parses as `null`, fails schema).
 - Any frontmatter string containing `:` must be quoted.
 
-## Adding a new article
-
-Drop a `.md` file in [src/content/writing/](src/content/writing/). Auto-appears on the homepage Writing list and gets a `/writing/[slug]` page. Schema:
-
-```yaml
----
-title: Article Title
-date: Jun 2026
-order: 1            # ascending
----
-
-Markdown body — rendered into the article page.
-```
-
 ## Pending TODOs
 
 - [ ] **Photo** — replace placeholder in [Hero.astro](src/components/Hero.astro). Add `public/photo.png`, swap the `.photo-placeholder` div for `<img src="/photo.png" alt="Dzaky Wardana" …>`.
@@ -147,5 +137,14 @@ Markdown body — rendered into the article page.
 - [ ] **Domain** — set real domain in: `site:` in `astro.config.mjs`, canonical/OG tags in [Layout.astro](src/layouts/Layout.astro), and footer in [Footer.astro](src/components/Footer.astro).
 - [ ] **OG image** — add `public/og-image.png`, wire `og:image` in [Layout.astro](src/layouts/Layout.astro).
 - [ ] **Project links** — add real repo URLs: BiteWise (GitHub), Sakera Kendari (GitHub/GitLab). Kartika Jasa Karya and Umeds and Kalla Friends already have links.
-- [ ] **Articles** — 3 placeholder articles (`boring-technology`, `multi-tenant`, `shipping-solo`) — replace bodies with real writing.
 - [ ] **Dark mode** (optional) — hook left in [global.css](src/styles/global.css) if wanted later.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as GitHub issues on `dzakybewe/bewe-portfolio` (via `gh`). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` + `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.

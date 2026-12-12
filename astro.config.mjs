@@ -5,6 +5,12 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
+  redirects: {
+    '/writing': '/',
+    '/writing/boring-technology': '/',
+    '/writing/multi-tenant': '/',
+    '/writing/shipping-solo': '/',
+  },
   vite: {
     plugins: [tailwindcss()],
   },
