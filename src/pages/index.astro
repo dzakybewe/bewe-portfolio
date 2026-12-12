@@ -5,7 +5,6 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
-import Writing from '../components/Writing.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -18,7 +17,6 @@ import Footer from '../components/Footer.astro';
     <About />
     <Experience />
     <Projects />
-    <Writing />
     <Contact />
   </main>
   <Footer />
@@ -64,7 +62,7 @@ import Footer from '../components/Footer.astro';
 
   function initReveals() {
     // Selectors are section-scoped so an element that matches more than one
-    // class (e.g. a writing row also carries .project-row) is never tweened
+    // class (an element that carries two section classes) is never tweened
     // by two triggers — double targeting could leave it stuck at opacity 0.
     revealOnScroll(
       ['#about .about-headline', '#about .about-body', '#about .education-entry', '#about .glance-row'],
@@ -72,7 +70,6 @@ import Footer from '../components/Footer.astro';
     );
     revealOnScroll('#experience .experience-entry', '#experience');
     revealOnScroll(['#projects .projects-headline', '#projects .project-card'], '#projects');
-    revealOnScroll(['#writing .writing-headline', '#writing .writing-row', '#writing .writing-empty'], '#writing');
     revealOnScroll(
       ['#contact .contact-headline', '#contact .contact-body', '#contact .contact-link'],
       '#contact'
@@ -94,7 +91,7 @@ import Footer from '../components/Footer.astro';
       .forEach((link) => link.classList.add('active'));
   }
 
-  ['about', 'experience', 'projects', 'writing', 'contact'].forEach((id) => {
+  ['about', 'experience', 'projects', 'contact'].forEach((id) => {
     ScrollTrigger.create({
       trigger: `#${id}`,
       start: 'top center',
