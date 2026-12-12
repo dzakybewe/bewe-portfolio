@@ -117,7 +117,6 @@ Gotchas:
 
 ## Pending TODOs
 
-- [ ] **Photo** — replace placeholder in [Hero.astro](src/components/Hero.astro). Add `public/photo.png`, swap the `.photo-placeholder` div for `<img src="/photo.png" alt="Dzaky Wardana" …>`.
 - [ ] **Logo** — replace text logo in [Nav.astro](src/components/Nav.astro) with `public/logo.svg` when ready.
 - [ ] **Domain** — set real domain in: `site:` in `astro.config.mjs`, canonical/OG tags in [Layout.astro](src/layouts/Layout.astro), and footer in [Footer.astro](src/components/Footer.astro).
 - [ ] **OG image** — add `public/og-image.png`, wire `og:image` in [Layout.astro](src/layouts/Layout.astro).

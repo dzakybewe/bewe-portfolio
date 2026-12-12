@@ -47,51 +47,54 @@
   </div>
 </section>
 
+<script is:inline>
+  // Runs before first paint, so the stage gets its final height up front (no layout shift).
+  (function () {
+    var stage = document.getElementById('hero-stage');
+    if (!stage) return;
+    function hasWebGL() {
+      try {
+        var c = document.createElement('canvas');
+        return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      } catch (e) {
+        return false;
+      }
+    }
+    // ?hero=full|lite|still|fallback forces a tier, for testing on real devices.
+    var forced = new URLSearchParams(location.search).get('hero');
+    var tier;
+    if (['full', 'lite', 'still', 'fallback'].indexOf(forced) > -1) tier = forced;
+    else if (!hasWebGL()) tier = 'fallback';
+    else if (matchMedia('(prefers-reduced-motion: reduce)').matches) tier = 'still';
+    else {
+      // Phones and weak devices get the lite tier. Tablets keep the full one.
+      var small = matchMedia('(max-width: 767px)').matches;
+      var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+      tier = small || weak ? 'lite' : 'full';
+    }
+    stage.dataset.tier = tier;
+    if (tier === 'full' || tier === 'lite') stage.classList.add('hero--scroll');
+  })();
+</script>
+
 <script>
   const stage = document.getElementById('hero-stage');
   const container = document.getElementById('hero-visual');
 
-  type Tier = 'full' | 'lite' | 'still' | 'fallback';
-
-  function hasWebGL() {
-    try {
-      const c = document.createElement('canvas');
-      return !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch {
-      return false;
-    }
-  }
-
-  function pickTier(): Tier {
-    // ?hero=lite|still|fallback forces a tier, for testing on real devices.
-    const forced = new URLSearchParams(location.search).get('hero');
-    if (forced === 'lite' || forced === 'still' || forced === 'fallback') return forced;
-
-    if (!hasWebGL()) return 'fallback';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still';
-
-    const nav = navigator as Navigator & { deviceMemory?: number };
-    const small = matchMedia('(max-width: 767px)').matches;
-    const coarse = matchMedia('(pointer: coarse)').matches;
-    const weak = (nav.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4;
-    return small || coarse || weak ? 'lite' : 'full';
-  }
-
   async function init() {
     if (!stage || !container) return;
-    const tier = pickTier();
-    stage.dataset.tier = tier;
-    if (tier === 'fallback') return; // static SVG hero, no extra scroll
+    const tier = stage.dataset.tier;
+    if (tier !== 'full' && tier !== 'lite' && tier !== 'still') return; // static SVG hero
 
     try {
       // Three.js loads only when a tier needs it, after the page is interactive.
       const { mountParticleHero } = await import('../scripts/hero-particles');
       await mountParticleHero({ stage, container, tier });
       stage.classList.add('hero--3d');
-      // Only tiers that morph on scroll get the tall sticky stage.
-      if (tier !== 'still') stage.classList.add('hero--scroll');
     } catch {
-      stage.dataset.tier = 'fallback'; // WebGL init failed: keep the static SVG hero.
+      // WebGL init failed: keep the static SVG hero and drop the scroll stage.
+      stage.dataset.tier = 'fallback';
+      stage.classList.remove('hero--scroll');
     }
   }
 
@@ -103,8 +106,8 @@
 </script>
 
 <style>
-  /* One screen by default (no JS, no WebGL, reduced motion). The tall scrolling
-     stage only applies once the morphing canvas is live. */
+  /* One screen by default (no JS, no WebGL, reduced motion). The inline script
+     adds .hero--scroll before first paint when a morphing tier will run. */
   .hero-stage {
     height: 100vh;
     position: relative;
@@ -211,5 +214,11 @@
   }
   .cta-primary:hover {
     background: var(--color-accent);
+  }
+  .cta-primary svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cta-primary:hover svg {
+    transform: translateY(3px);
   }
 </style>
