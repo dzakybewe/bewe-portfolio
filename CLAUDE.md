@@ -94,7 +94,7 @@ State-driven CSS (no JS color toggling). Default = transparent over dark hero â†
 
 Use the global `commit-strategy` skill for every commit message and the `write-pr` skill for every PR.
 
-Redesign in progress: see [docs/spec.md](docs/spec.md) (GitHub issue #1). Branches: `main` = deployed, `dev` = integration, feature branches off `dev`.
+Redesign in progress: see [docs/spec.md](docs/spec.md) (GitHub issue #1). Branches: `main` = deployed, `dev` = integration. Every ticket branches from `dev` and its PR merges into `dev`. Never merge into `main` until Dzaky says so.
 
 **Hard rule â€” no AI attribution.** Never add `Co-authored-by`, `Co-author`, or any Claude/AI/tool attribution to commit messages or git config. Commits must appear as solely Dzaky's work. Git identity: `dzakybewe <dzakybewe@gmail.com>`.
 
